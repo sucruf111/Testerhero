@@ -25,7 +25,7 @@ export default async function ProfilePage() {
       <div className="space-y-5">
         <Card>
           <h2 className="font-display text-lg font-bold">Deine Daten</h2>
-          <p className="mt-0.5 mb-5 text-sm text-muted">An diese Adresse schicken wir deine Pakete.</p>
+          <p className="mt-0.5 mb-5 text-sm text-muted">Falls wir dir ein Paket schicken, geht es an diese Adresse.</p>
           <ProfileForm values={values} />
         </Card>
         <Card>

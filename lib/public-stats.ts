@@ -7,7 +7,7 @@ import { db } from "@/lib/db";
  * Was hier steht, steht so in der Datenbank.
  */
 export type PublicStats = {
-  /** aktive Produkte in der laufenden Runde */
+  /** aktive Produkte */
   activeProducts: number;
   /** Plätze aller aktiven Produkte */
   totalSlots: number;

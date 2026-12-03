@@ -6,8 +6,8 @@ import { getCurrentTester } from "@/lib/auth/session";
 import { RegisterForm } from "./register-form";
 
 export const metadata: Metadata = {
-  title: "100 % kostenlos mitmachen",
-  description: "Melde dich kostenlos bei TesterHero an und hinterlege deine Adresse. Mit etwas Glück bekommst du ein Überraschungspaket, das du behalten darfst.",
+  title: "100 % kostenlos eintragen",
+  description: "Trag dich kostenlos bei TesterHero ein und hinterlege deine Adresse. Mit etwas Glück bekommst du ein Überraschungspaket, das du behalten darfst.",
 };
 
 export default async function RegisterPage() {
@@ -15,11 +15,11 @@ export default async function RegisterPage() {
   return (
     <AuthShell
       wide
-      title="100 % kostenlos mitmachen"
-      subtitle="Kein Abo, keine Zahlungsdaten. Deine Adresse brauchen wir nur, um dir die Pakete zu schicken."
+      title="100 % kostenlos eintragen"
+      subtitle="Kein Abo, keine Zahlungsdaten. Deine Adresse brauchen wir nur, falls wir dir ein Paket schicken."
       footer={
         <>
-          Schon angemeldet?{" "}
+          Schon ein Konto?{" "}
           <Link href="/anmelden" className="font-semibold text-coral-600 hover:text-coral-700">
             Hier einloggen
           </Link>

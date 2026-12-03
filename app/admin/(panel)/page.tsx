@@ -10,7 +10,7 @@ import { getAdminProducts, getDashboardStats, getRecentApplications } from "@/li
 import { requireAdmin } from "@/lib/auth/session";
 import { getUnfilledSlots } from "@/lib/claims";
 import { APPLICATION_STATUS } from "@/lib/constants";
-import { formatRelative } from "@/lib/format";
+import { formatRelative, plural } from "@/lib/format";
 
 export default async function AdminDashboard({ searchParams }: PageProps<"/admin">) {
   await requireAdmin();
@@ -35,17 +35,17 @@ export default async function AdminDashboard({ searchParams }: PageProps<"/admin
 
       {params.verteilt !== undefined && (
         <Alert tone="success" className="mb-4">
-          {Number(params.verteilt) > 0 ? `${params.verteilt} Pakete neu ausgelost.` : "Es konnte gerade niemand neu ausgelost werden."}
+          {Number(params.verteilt) > 0 ? `${plural(Number(params.verteilt), "Paket", "Pakete")} neu verteilt.` : "Gerade konnte niemand ein Paket bekommen."}
         </Alert>
       )}
 
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard accent label="Zu versenden" value={stats.applications.accepted} hint="ausgelost, noch nicht verschickt" href="/admin/versand" />
+        <StatCard accent label="Zu versenden" value={stats.applications.accepted} hint="verteilt, noch nicht verschickt" href="/admin/versand" />
         <StatCard label="Versendet" value={stats.applications.shipped} hint={`${stats.applications.shippedLast30} in den letzten 30 Tagen`} />
         <StatCard
-          label="Tester, die Pakete bekommen"
+          label="Tester, die Pakete bekommen können"
           value={stats.testers.ready}
-          hint={`+${stats.testers.newLast30} neu in 30 Tagen · ${stats.testers.unsubscribed} abgemeldet`}
+          hint={`+${stats.testers.newLast30} neu in 30 Tagen · ${stats.testers.unsubscribed} ausgetragen`}
           href="/admin/tester?status=ready"
         />
         <StatCard
@@ -59,11 +59,11 @@ export default async function AdminDashboard({ searchParams }: PageProps<"/admin
       {unfilled > 0 && (
         <div className="mt-4 flex flex-col gap-3 rounded-xl border border-sun-300 bg-sun-100 p-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm text-ink-soft">
-            <span className="font-semibold text-ink">{unfilled} {unfilled === 1 ? "Platz ist" : "Plätze sind"} noch frei.</span> Sie gehen
-            automatisch an Tester, sobald welche ausgelost werden können, zum Beispiel neue Anmeldungen.
+            <span className="font-semibold text-ink">{unfilled} {unfilled === 1 ? "Platz ist" : "Plätze sind"} noch frei.</span>{" "}
+            Sie gehen automatisch an Tester, die sich neu eintragen oder wieder ein Paket bekommen dürfen.
           </p>
           <form action={distributeNowAction}>
-            <SubmitButton size="sm" variant="secondary" pendingText="Lose aus …">
+            <SubmitButton size="sm" variant="secondary" pendingText="Verteile …">
               <Shuffle /> Jetzt verteilen
             </SubmitButton>
           </form>
@@ -81,7 +81,7 @@ export default async function AdminDashboard({ searchParams }: PageProps<"/admin
           padded={products.length === 0}
         >
           {products.length === 0 ? (
-            <p className="text-sm text-muted">Kein Produkt aktiv. Lege ein Produkt an und stell es auf „Aktiv“, dann wird es sofort verteilt.</p>
+            <p className="text-sm text-muted">Kein Produkt aktiv. Lege eines an und stelle es auf „Aktiv“. Das System verteilt es sofort.</p>
           ) : (
             <ul className="divide-y divide-line">
               {products.map((p) => {
@@ -105,9 +105,9 @@ export default async function AdminDashboard({ searchParams }: PageProps<"/admin
           )}
         </Panel>
 
-        <Panel title="Zuletzt ausgelost" padded={recent.length === 0}>
+        <Panel title="Zuletzt verteilt" padded={recent.length === 0}>
           {recent.length === 0 ? (
-            <p className="text-sm text-muted">Noch nichts ausgelost.</p>
+            <p className="text-sm text-muted">Noch nichts verteilt.</p>
           ) : (
             <ul className="divide-y divide-line">
               {recent.map((app) => {

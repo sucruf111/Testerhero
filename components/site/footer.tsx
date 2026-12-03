@@ -4,7 +4,7 @@ import { Logo } from "@/components/logo";
 const links = [
   { href: "/#so-gehts", label: "So geht’s" },
   { href: "/#fragen", label: "Fragen" },
-  { href: "/abmelden", label: "Abmelden" },
+  { href: "/abmelden", label: "Austragen" },
   { href: "/teilnahmebedingungen", label: "Teilnahmebedingungen" },
   { href: "/datenschutz", label: "Datenschutz" },
   { href: "/impressum", label: "Impressum" },

@@ -57,8 +57,10 @@ function renderHtml(content: EmailContent, unsubscribeUrl: string | null) {
   const footnote = content.footnote
     ? `<p style="margin:0;font-size:13px;line-height:1.6;color:#8a8799">${escapeHtml(content.footnote)}</p>`
     : "";
+  // Der Absender nimmt keine Antworten an, solange keine Antwort-Adresse gesetzt ist
+  const noReply = process.env.EMAIL_REPLY_TO ? "" : " Auf diese E-Mail kannst du nicht antworten.";
   const unsubscribe = unsubscribeUrl
-    ? ` Du willst keine Produkte und E-Mails mehr? <a href="${unsubscribeUrl}" style="color:#8a8799">Hier abmelden</a>.`
+    ? ` Keine Pakete und keine E-Mails mehr? <a href="${unsubscribeUrl}" style="color:#8a8799">Hier austragen</a>.`
     : "";
 
   return `<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${escapeHtml(content.subject)}</title></head>
@@ -71,7 +73,7 @@ function renderHtml(content: EmailContent, unsubscribeUrl: string | null) {
 <p style="margin:0 0 16px;font-size:16px;line-height:1.6;color:#1d1a3b">${escapeHtml(content.heading)}</p>
 ${paragraphs}${highlight}${cta}<p style="margin:0 0 20px;font-size:16px;line-height:1.6;color:#3d3a52">Viele Grüße<br>dein TesterHero-Team</p>${footnote}
 </td></tr>
-<tr><td style="padding:20px 8px;font-size:12px;line-height:1.6;color:#8a8799">Du bekommst diese E-Mail, weil du bei TesterHero angemeldet bist.${unsubscribe}<br><a href="${base}/impressum" style="color:#8a8799">Impressum</a> · <a href="${base}/datenschutz" style="color:#8a8799">Datenschutz</a></td></tr>
+<tr><td style="padding:20px 8px;font-size:12px;line-height:1.6;color:#8a8799">Du bekommst diese E-Mail, weil du ein Konto bei TesterHero hast.${noReply}${unsubscribe}<br><a href="${base}/impressum" style="color:#8a8799">Impressum</a> · <a href="${base}/datenschutz" style="color:#8a8799">Datenschutz</a></td></tr>
 </table></td></tr></table></body></html>`;
 }
 
@@ -86,7 +88,8 @@ function renderText(content: EmailContent, unsubscribeUrl: string | null) {
     "dein TesterHero-Team",
     "",
     content.footnote ?? "",
-    unsubscribeUrl ? `Abmelden: ${unsubscribeUrl}` : "",
+    process.env.EMAIL_REPLY_TO ? "" : "Auf diese E-Mail kannst du nicht antworten.",
+    unsubscribeUrl ? `Austragen: ${unsubscribeUrl}` : "",
   ].join("\n");
 }
 

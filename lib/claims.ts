@@ -125,7 +125,7 @@ export async function distribute(onlyProductId?: string) {
         (r) => assignedTemplate(r),
       );
     } catch (error) {
-      console.error("E-Mails zur Auslosung konnten nicht verschickt werden", error);
+      console.error("E-Mails zu neuen Paketen konnten nicht verschickt werden", error);
     }
   }
   return { assigned: assigned.length };

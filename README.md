@@ -2,17 +2,18 @@
 
 Plattform für eine Agentur, die Überraschungspakete mit neuen Produkten verschickt (Mystery-Pakete, für Tester komplett kostenlos):
 
-1. Tester melden sich kostenlos an, bestätigen ihre E-Mail-Adresse und hinterlegen ihre Lieferadresse.
-2. Die Agentur legt ein Produkt an und stellt es auf „Aktiv“. Das System lost die Pakete sofort per Zufall unter allen berechtigten Testern aus.
+1. Tester tragen sich kostenlos ein, bestätigen ihre E-Mail-Adresse und geben ihre Lieferadresse an.
+2. Die Agentur legt ein Produkt an und stellt es auf „Aktiv“. Das System verteilt die Pakete sofort per Zufall an berechtigte Tester.
 3. Die Agentur verschickt die Pakete. Tester erfahren nie vorab, was drin ist, auch nicht im Konto. Das Produkt dürfen sie behalten.
 
-Tester können genau zwei Dinge tun: sich anmelden und sich wieder abmelden. Es gibt keine Bewertungen und keine Paketliste.
+Tester können genau zwei Dinge tun: sich eintragen und wieder austragen. Es gibt keine Bewertungen und keine Paketliste.
 
 Die gesamte Oberfläche ist auf Deutsch.
 
-## Regeln der Auslosung
+## Regeln beim Verteilen
 
-- Ausgelost wird nur, wer aktiv ist und seine E-Mail-Adresse bestätigt hat.
+- Pakete bekommen nur eingetragene Tester mit bestätigter E-Mail-Adresse.
+- Tester sehen nirgends feste Termine oder Uhrzeiten. Pakete gehen per Zufall an eingetragene Tester. Es gibt keinen Anspruch auf ein Paket, ein bestimmtes Produkt oder einen bestimmten Zeitpunkt.
 - Niemand bekommt dasselbe Produkt zweimal, auch nicht nach einer Stornierung.
 - Pro Haushalt (gleiche Adresse, Schreibweise wie „Str.“ und „Straße“ wird erkannt) geht jedes Produkt nur an eine Person.
 - Mitmachen nur ab 18 (Bestätigung bei der Anmeldung). Erotikprodukte (Häkchen im Admin) gehen nur an Tester, die das bei der Anmeldung oder im Konto ausdrücklich erlaubt haben.
@@ -23,11 +24,11 @@ Die gesamte Oberfläche ist auf Deutsch.
 ## Funktionen
 
 **Für Tester**
-- Startseite mit 3D-Animation, Ablauf in drei Schritten, Regeln und Fragen
+- Startseite mit 3D-Animation, Ablauf in drei Schritten, „Das Wichtigste“ und Fragen
 - Anmeldung mit Lieferadresse, Bestätigung „mindestens 18“ und Bestätigung per E-Mail
-- Konto: zeigt nur, ob man angemeldet ist, und die Lieferadresse. Knopf zum Abmelden oder wieder Anmelden
+- Konto: zeigt, ob man eingetragen ist, und die Lieferadresse. Knopf „Austragen“ oder „Wieder eintragen“
 - Meine Daten: Adresse und Passwort ändern, Erotikprodukte erlauben, Konto löschen
-- Abmelden über den Link in jeder E-Mail (ohne Login) und per One-Click im E-Mail-Programm (RFC 8058)
+- Austragen per Link in E-Mails zu Paketen (ohne Login) oder One-Click im E-Mail-Programm (RFC 8058)
 
 **Für die Agentur (`/admin`)**
 - Übersicht: zu versenden, versendet, Tester, aktive Produkte, freie Plätze
@@ -37,7 +38,7 @@ Die gesamte Oberfläche ist auf Deutsch.
 - Tester als Tabelle mit Name und Adresse in eigenen Spalten, „Name + Adresse kopieren“ (Tab-getrennt und als HTML-Tabelle, PLZ bleibt Text), CSV-Export, sperren, löschen, interne Notizen
 - Einstellungen für die Limits
 
-**Automatische E-Mails** (über Resend): Bestätigungslink, ausgelost (ohne Produktnamen), versendet, storniert, Passwort zurücksetzen.
+**Automatische E-Mails** (über Resend): Bestätigungslink, verteilt (ohne Produktnamen), verschickt, storniert, Passwort zurücksetzen.
 
 ## Technik
 
@@ -90,8 +91,8 @@ Prüfen vor jedem Push: `npx tsc --noEmit` und `npm run build`.
 
 - `testers`: Profil, Lieferadresse, Adress-Schlüssel (für die Haushalts-Regel), Status (`active`, `unsubscribed`, `blocked`), Altersbestätigung und Erotik-Zustimmung
 - `products`: Produkt mit Anzahl Paketen, „Verteilen bis“, Status (`draft`, `active`, `closed`)
-- `applications`: ein Paket pro Tester und Produkt: `accepted` (ausgelost) → `shipped` (versendet), dazu `rejected` (storniert) und `withdrawn` (Tester abgemeldet oder gesperrt)
-- `settings`: Limits für die Auslosung
+- `applications`: ein Paket pro Tester und Produkt: `accepted` (verteilt) → `shipped` (versendet), dazu `rejected` (storniert) und `withdrawn` (Tester abgemeldet oder gesperrt)
+- `settings`: Limits beim Verteilen
 - Altlasten ohne Funktion: Tabelle `reviews`, die Status `pending`, `received`, `reviewed` und die Spalte `settings.max_open_tests`. Sie bleiben in der Datenbank, damit keine Daten verloren gehen.
 
 Schema ändern: `lib/db/schema.ts` anpassen, `npm run db:generate` ausführen und die neue Migration committen.

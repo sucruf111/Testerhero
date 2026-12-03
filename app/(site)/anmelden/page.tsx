@@ -15,12 +15,12 @@ export default async function LoginPage({ searchParams }: PageProps<"/anmelden">
   return (
     <AuthShell
       title="Einloggen"
-      subtitle="Hier kannst du deine Adresse ändern oder dich abmelden."
+      subtitle="Hier kannst du deine Adresse ändern oder dich austragen."
       footer={
         <>
           Noch kein Konto?{" "}
           <Link href="/registrieren" className="font-semibold text-coral-600 hover:text-coral-700">
-            Kostenlos mitmachen
+            Kostenlos eintragen
           </Link>
         </>
       }

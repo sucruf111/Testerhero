@@ -24,8 +24,8 @@ export const COUNTRIES: Record<string, string> = {
 };
 
 /**
- * Ein Paket ist entweder ausgelost ("accepted"), versendet ("shipped"), von der Agentur storniert ("rejected")
- * oder frei geworden, weil sich der Tester abgemeldet hat ("withdrawn").
+ * Ein Paket ist entweder zugeteilt ("accepted"), versendet ("shipped"), von der Agentur storniert ("rejected")
+ * oder frei geworden, weil sich der Tester ausgetragen hat ("withdrawn").
  * "pending", "received" und "reviewed" gibt es nur noch in Altdaten.
  */
 export const APPLICATION_STATUS: Record<ApplicationStatus, { label: string; tone: Tone }> = {
@@ -35,7 +35,7 @@ export const APPLICATION_STATUS: Record<ApplicationStatus, { label: string; tone
   received: { label: "Versendet", tone: "green" },
   reviewed: { label: "Versendet", tone: "green" },
   rejected: { label: "Storniert", tone: "slate" },
-  withdrawn: { label: "Abgemeldet", tone: "slate" },
+  withdrawn: { label: "Ausgetragen", tone: "slate" },
 };
 
 /** Status, die einen vergebenen Testplatz bedeuten */
@@ -49,7 +49,7 @@ export const PRODUCT_STATUS: Record<ProductStatus, { label: string; tone: Tone }
 
 export const TESTER_STATUS: Record<TesterStatus, { label: string; tone: Tone }> = {
   active: { label: "Aktiv", tone: "green" },
-  unsubscribed: { label: "Abgemeldet", tone: "slate" },
+  unsubscribed: { label: "Ausgetragen", tone: "slate" },
   blocked: { label: "Gesperrt", tone: "red" },
 };
 

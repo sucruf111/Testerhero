@@ -10,20 +10,20 @@ export function verifyEmailTemplate(tester: Named, link: string): EmailContent {
     preheader: "Ein Klick, dann bist du dabei.",
     heading: `Hallo ${tester.firstName},`,
     paragraphs: [
-      "danke für deine Anmeldung bei TesterHero. Bitte klick auf den Button, damit wir wissen, dass die E-Mail-Adresse wirklich dir gehört.",
+      "danke, dass du dich bei TesterHero eingetragen hast. Bitte klick auf den Link unten, um deine E-Mail-Adresse zu bestätigen.",
       "Danach bist du dabei und kannst Überraschungspakete von uns bekommen.",
     ],
     cta: { label: "E-Mail-Adresse bestätigen", url: link },
-    footnote: "Der Link gilt 7 Tage. Wenn du dich nicht angemeldet hast, kannst du diese E-Mail einfach löschen.",
+    footnote: "Der Link gilt 7 Tage. Wenn du dich nicht eingetragen hast, kannst du diese E-Mail löschen.",
   };
 }
 
 export function passwordResetTemplate(tester: Named, link: string): EmailContent {
   return {
     subject: "Dein neues Passwort für TesterHero",
-    preheader: "Hier kannst du ein neues Passwort festlegen.",
+    preheader: "Klick auf den Link, er gilt 1 Stunde.",
     heading: `Hallo ${tester.firstName},`,
-    paragraphs: ["du wolltest ein neues Passwort. Über den Button kannst du es jetzt festlegen."],
+    paragraphs: ["du wolltest ein neues Passwort. Über den Link unten kannst du es festlegen."],
     cta: { label: "Neues Passwort festlegen", url: link },
     footnote: "Der Link gilt 1 Stunde. Wenn du kein neues Passwort wolltest, musst du nichts tun.",
   };
@@ -32,11 +32,11 @@ export function passwordResetTemplate(tester: Named, link: string): EmailContent
 export function assignedTemplate(tester: Named): EmailContent {
   return {
     subject: "Ein Überraschungspaket für dich",
-    preheader: "Du wurdest ausgelost. Was drin ist, siehst du beim Auspacken.",
+    preheader: "Prüf kurz deine Adresse. Was drin ist, siehst du beim Auspacken.",
     heading: `Hallo ${tester.firstName},`,
     paragraphs: [
-      "gute Nachricht: Du wurdest ausgelost und bekommst ein Überraschungspaket von uns. Was drin ist, verraten wir nicht.",
-      "Wir schicken es in den nächsten Tagen los. Es kostet dich nichts, und du darfst alles behalten. Bitte prüf kurz, ob deine Adresse noch stimmt.",
+      "gute Nachricht: Du hattest Glück und bekommst ein Überraschungspaket von uns. Was drin ist, verraten wir nicht.",
+      "Es kostet dich nichts, und du darfst alles behalten. Bitte prüf kurz, ob deine Adresse stimmt. Wenn es unterwegs ist, schreiben wir dir.",
     ],
     cta: { label: "Adresse prüfen", url: `${getBaseUrl()}/konto/profil` },
   };
@@ -44,12 +44,11 @@ export function assignedTemplate(tester: Named): EmailContent {
 
 export function cancelledTemplate(tester: Named): EmailContent {
   return {
-    subject: "Dein Überraschungspaket wurde storniert",
-    preheader: "Leider können wir dir dieses Paket nicht schicken.",
+    subject: "Wir müssen dein Überraschungspaket leider absagen",
+    preheader: "Du bleibst aber eingetragen und kannst weiter Pakete bekommen.",
     heading: `Hallo ${tester.firstName},`,
     paragraphs: [
-      "leider können wir dir das reservierte Paket doch nicht schicken. Du bleibst aber dabei und bekommst bei der nächsten Auslosung wieder eine Chance.",
-      "Wenn du Fragen hast, antworte einfach auf diese E-Mail.",
+      "leider können wir dir dieses Paket doch nicht schicken. Du bleibst aber eingetragen. Mit etwas Glück bekommst du ein anderes.",
     ],
   };
 }
@@ -57,11 +56,11 @@ export function cancelledTemplate(tester: Named): EmailContent {
 export function shippedTemplate(tester: Named): EmailContent {
   return {
     subject: "Dein Überraschungspaket ist unterwegs",
-    preheader: "Wir haben dein Paket verschickt.",
+    preheader: "Du musst nichts tun. Was drin ist, darfst du behalten.",
     heading: `Hallo ${tester.firstName},`,
     paragraphs: [
-      "dein Überraschungspaket ist unterwegs zu dir und sollte in den nächsten Tagen ankommen.",
-      "Du musst nichts weiter tun. Pack es aus und behalte, was drin ist. Viel Freude damit!",
+      "dein Überraschungspaket ist unterwegs zu dir. Eine Sendungsnummer gibt es nicht.",
+      "Du musst nichts weiter tun. Pack es aus und behalte, was drin ist. Viel Freude damit.",
     ],
   };
 }

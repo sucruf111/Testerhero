@@ -11,7 +11,7 @@ export default async function SettingsPage() {
   const settings = await getSettings();
   return (
     <div className="max-w-xl">
-      <PageHeader title="Einstellungen" description="Diese Regeln gelten für die Auslosung. Tester sehen sie auch auf der Startseite." />
+      <PageHeader title="Einstellungen" description="Diese Grenze gilt beim Verteilen. Tester lesen sie auf der Startseite und in den Teilnahmebedingungen." />
       <SettingsForm
         values={{
           maxClaimsPerWindow: String(settings.maxClaimsPerWindow),

@@ -60,7 +60,7 @@ export function ProductForm({ initial = {}, blobEnabled }: { initial?: ProductFo
               label="Notiz zum Produkt"
               name="description"
               optional
-              hint="Nur für euch sichtbar. Tester sehen nie, was im Paket ist."
+              hint="Nur im Team sichtbar. Tester sehen nie, was im Paket ist."
               error={e.description}
               className="sm:col-span-2"
             >
@@ -100,7 +100,7 @@ export function ProductForm({ initial = {}, blobEnabled }: { initial?: ProductFo
                 onBlur={(ev) => ev.target.value && setPreview(ev.target.value)}
               />
             </Field>
-            <Field label="Amazon-Link / Referenz" name="amazonUrl" optional hint="Nur für euch sichtbar" error={e.amazonUrl} className="sm:col-span-2">
+            <Field label="Amazon-Link / Referenz" name="amazonUrl" optional hint="Nur im Team sichtbar" error={e.amazonUrl} className="sm:col-span-2">
               <Input name="amazonUrl" type="url" defaultValue={v.amazonUrl ?? ""} error={e.amazonUrl} placeholder="https://www.amazon.de/dp/…" />
             </Field>
           </div>
@@ -112,7 +112,7 @@ export function ProductForm({ initial = {}, blobEnabled }: { initial?: ProductFo
           <div className="aspect-[4/3]">
             <ProductImage src={preview} alt="Vorschau" category={category} />
           </div>
-          <p className="px-3 py-2 text-xs text-muted">Vorschau. Ohne Bild zeigen wir ein Symbol zur Kategorie.</p>
+          <p className="px-3 py-2 text-xs text-muted">Vorschau. Ohne Bild erscheint ein Symbol zur Kategorie.</p>
         </div>
 
         <Section title="Verteilung">
@@ -133,10 +133,10 @@ export function ProductForm({ initial = {}, blobEnabled }: { initial?: ProductFo
             <Field label="Wie viele Pakete?" name="slots" error={e.slots}>
               <Input name="slots" type="number" min={1} required defaultValue={String(v.slots ?? 10)} error={e.slots} />
             </Field>
-            <Field label="Verteilen bis" name="applicationDeadline" optional hint="Danach wird nicht mehr nachverteilt" error={e.applicationDeadline}>
+            <Field label="Verteilen bis" name="applicationDeadline" optional hint="Nach diesem Tag werden freie Plätze nicht mehr verteilt." error={e.applicationDeadline}>
               <Input name="applicationDeadline" type="date" defaultValue={v.applicationDeadline ?? ""} error={e.applicationDeadline} />
             </Field>
-            <Field label="Warenwert (€)" name="retailPrice" optional hint="Nur für euch sichtbar" error={e.retailPrice}>
+            <Field label="Warenwert (€)" name="retailPrice" optional hint="Nur im Team sichtbar" error={e.retailPrice}>
               <Input name="retailPrice" inputMode="decimal" defaultValue={v.retailPrice ?? ""} error={e.retailPrice} placeholder="29,99" />
             </Field>
           </div>

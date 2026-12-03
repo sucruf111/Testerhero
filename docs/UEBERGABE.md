@@ -3,6 +3,8 @@
 Stand: 3. Dezember 2026. Der Code auf `main` ist live unter https://www.testerhero.app.
 Zwei Aufgaben sind bewusst offen geblieben, weil sie Zugänge brauchen, die es nur lokal gibt.
 
+**Stand 03.12.2026, Branch `texte-neon`:** Die Texte für Tester und Agentur sind überarbeitet. Der frühere Status-Kasten und die Uhrzeit-Anzeige sind entfernt. Resend ist eingerichtet: Die Domain ist bestätigt, Schlüssel und Absender stehen bei Vercel und gelten ab dem nächsten Deployment auf main.
+
 Erst lesen: `CLAUDE.md` (Regeln und Stolperfallen) und `README.md` (lokal starten).
 
 ---
@@ -36,10 +38,10 @@ Wenn `agy` lokal nicht läuft oder Neon nicht freigeschaltet ist: den Auftraggeb
 
 - Sehr einfaches Deutsch, kurze Sätze, Du-Form. Keine Werbesprache, keine Floskeln, nichts, was nach KI klingt.
 - Inhalt nicht ändern, nur die Sprache. Nichts erfinden und nichts versprechen, was nicht dasteht.
-- Feste Aussagen: „100 % kostenlos“, kein Abo, keine Zahlungsdaten, Versand kostenlos, jederzeit abmelden, mitmachen ab 18.
-- Ablauf in drei Schritten: kostenlos anmelden, Adresse hinterlegen, auf das Paket warten. Es gibt keine Bewertung und nichts, was Tester tun müssen.
+- Feste Aussagen: „100 % kostenlos“, kein Abo, keine Zahlungsdaten, Versand kostenlos, jederzeit austragen, ab 18.
+- Ablauf in drei Schritten: „Kostenlos eintragen“, „Adresse hinterlegen“, „Vielleicht kommt ein Paket“. Es gibt keine Bewertung und nichts, was Tester tun müssen.
 - Tester erfahren nie, was im Paket ist. Kein Produktname in Tester-Texten und E-Mails.
-- Pakete werden verlost. Es gibt keinen Anspruch auf ein Paket.
+- Pakete werden per Zufall verteilt, nicht als Lotterie. Texte für Tester nennen keine festen Termine, Uhrzeiten oder Zyklen. Es gibt keinen Anspruch auf ein Paket, ein bestimmtes Produkt oder einen bestimmten Zeitpunkt.
 - Texte in der 3D-Animation und auf Knöpfen bleiben kurz: Überschrift höchstens etwa 30 Zeichen, Schritt-Text höchstens zwei Sätze. Die große Überschrift muss auf 360 px Breite passen.
 - Rechtstexte (Impressum, Datenschutz, Teilnahmebedingungen): nur sprachlich vereinfachen, Inhalt und Platzhalter in eckigen Klammern unverändert lassen.
 
@@ -49,7 +51,7 @@ Für Tester sichtbar (zuerst):
 
 - `components/story/story.tsx` – Überschrift, Einleitung, drei Schritte, Vertrauenspunkte
 - `app/(site)/page.tsx` – Regeln, Fragen und Antworten
-- `components/fomo/round-panel.tsx`, `components/fomo/sticky-cta.tsx`, `components/fomo/next-draw.tsx`
+- `components/fomo/sticky-cta.tsx`
 - `lib/email/templates.ts` und der Rahmen in `lib/email/index.ts` (Grußformel, Fußzeile)
 - `app/(site)/registrieren/*`, `app/(site)/anmelden/*`, `app/(site)/passwort-vergessen/*`, `app/(site)/passwort-zuruecksetzen/*`
 - `app/(site)/email-bestaetigen/page.tsx`, `app/(site)/abmelden/*`
@@ -71,7 +73,7 @@ Nur für die Agentur sichtbar (danach): `app/admin/**`, `components/admin/*`, `l
 
 ## Aufgabe 2: E-Mail-Versand mit Resend einrichten
 
-Ohne Resend verschickt die Live-Seite **keine E-Mails**. Neue Tester bekommen dann keinen Bestätigungslink und können nicht ausgelost werden. Das ist die dringendere Aufgabe.
+Ohne Resend verschickt die Live-Seite **keine E-Mails**. Neue Tester bekommen dann keinen Bestätigungslink und können keine Pakete bekommen. Das ist die dringendere Aufgabe.
 
 ### Was schon da ist
 

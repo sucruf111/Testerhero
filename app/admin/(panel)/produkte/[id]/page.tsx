@@ -13,7 +13,7 @@ import { requireAdmin } from "@/lib/auth/session";
 import { isBlobConfigured } from "@/lib/config";
 import { APPLICATION_STATUS, PRODUCT_STATUS } from "@/lib/constants";
 import type { ApplicationStatus } from "@/lib/db/schema";
-import { formatDate, formatEuro } from "@/lib/format";
+import { formatDate, formatEuro, plural } from "@/lib/format";
 import { ProductForm } from "../product-form";
 import { ApplicantsTable } from "./applicants-table";
 
@@ -62,7 +62,7 @@ export default async function AdminProductPage({ params, searchParams }: PagePro
 
       {sp.verteilt !== undefined && Number(sp.verteilt) > 0 && (
         <Alert tone="success" className="mb-4">
-          {sp.verteilt} {Number(sp.verteilt) === 1 ? "Paket wurde" : "Pakete wurden"} ausgelost.
+          {plural(Number(sp.verteilt), "Paket", "Pakete")} neu verteilt.
         </Alert>
       )}
       {sp.gespeichert && !(Number(sp.verteilt) > 0) && (
@@ -72,7 +72,7 @@ export default async function AdminProductPage({ params, searchParams }: PagePro
       )}
       {sp.fehler === "bewerbungen" && (
         <Alert tone="error" className="mb-4">
-          Dieses Produkt wurde schon verteilt und kann nicht gelöscht werden. Stell es stattdessen auf „Beendet“.
+          Das Produkt wurde schon verteilt und kann nicht gelöscht werden. Stelle es stattdessen auf „Beendet“.
         </Alert>
       )}
 
@@ -85,12 +85,12 @@ export default async function AdminProductPage({ params, searchParams }: PagePro
       {product.status === "active" && free > 0 && (
         <div className="mb-4 flex flex-col gap-3 rounded-xl border border-sun-300 bg-sun-100 p-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm text-ink-soft">
-            <span className="font-semibold text-ink">{free} {free === 1 ? "Platz ist" : "Plätze sind"} noch frei.</span> Sie gehen automatisch an
-            Tester, sobald welche ausgelost werden können, zum Beispiel neue Anmeldungen.
+            <span className="font-semibold text-ink">{free} {free === 1 ? "Platz ist" : "Plätze sind"} noch frei.</span>{" "}
+            Sie gehen automatisch an Tester, die sich neu eintragen oder wieder ein Paket bekommen dürfen.
           </p>
           <form action={distributeNowAction}>
             <input type="hidden" name="id" value={product.id} />
-            <SubmitButton size="sm" variant="secondary" pendingText="Lose aus …">
+            <SubmitButton size="sm" variant="secondary" pendingText="Verteile …">
               <Shuffle /> Jetzt verteilen
             </SubmitButton>
           </form>
@@ -117,7 +117,7 @@ export default async function AdminProductPage({ params, searchParams }: PagePro
             />
             <Panel title="Produkt löschen">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                <p className="text-sm text-muted">Geht nur, solange das Produkt noch an niemanden verteilt wurde.</p>
+                <p className="text-sm text-muted">Geht nur, solange das Produkt noch nicht verteilt wurde.</p>
                 <form action={deleteProductAction}>
                   <input type="hidden" name="id" value={id} />
                   <SubmitButton variant="danger" size="sm" confirm="Produkt endgültig löschen?">
@@ -188,8 +188,8 @@ async function TestersTab({
       {apps.length === 0 ? (
         <EmptyState icon={<UsersRound />} title="Noch an niemanden verteilt">
           {productStatus === "active"
-            ? "Sobald Tester ausgelost werden können, erscheinen sie hier."
-            : "Stell das Produkt auf „Aktiv“, dann wird es sofort per Zufall verteilt."}
+            ? "Sobald Tester ein Paket bekommen, stehen sie hier."
+            : "Stelle es auf „Aktiv“, dann verteilt das System es sofort per Zufall."}
         </EmptyState>
       ) : (
         <ApplicantsTable apps={apps} />

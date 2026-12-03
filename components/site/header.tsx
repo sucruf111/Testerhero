@@ -8,7 +8,7 @@ import { MobileNav } from "./mobile-nav";
 
 const links = [
   { href: "/#so-gehts", label: "So geht’s" },
-  { href: "/#regeln", label: "Regeln" },
+  { href: "/#regeln", label: "Wichtiges" },
   { href: "/#fragen", label: "Fragen" },
 ];
 
@@ -57,7 +57,7 @@ export async function SiteHeader() {
                 Einloggen
               </LinkButton>
               <LinkButton href="/registrieren" size="sm">
-                Kostenlos mitmachen
+                Kostenlos eintragen
               </LinkButton>
             </>
           )}

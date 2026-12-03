@@ -20,7 +20,7 @@ export const emailSchema = z
 
 export const passwordSchema = z
   .string()
-  .min(8, "Mindestens 8 Zeichen.")
+  .min(8, "Bitte mindestens 8 Zeichen eingeben.")
   .max(200, "Das Passwort ist zu lang.");
 
 const currentYear = new Date().getFullYear();
@@ -45,8 +45,8 @@ export const addressSchema = z
       .transform((v, ctx) => {
         if (!v) return null;
         const n = Number(v);
-        if (!Number.isInteger(n) || n < currentYear - 100 || n > currentYear - 16) {
-          ctx.addIssue({ code: "custom", message: "Bitte gib ein gültiges Geburtsjahr an. Du musst mindestens 16 sein." });
+        if (!Number.isInteger(n) || n < currentYear - 100 || n > currentYear - 18) {
+          ctx.addIssue({ code: "custom", message: "Bitte gib ein gültiges Geburtsjahr an. Du musst mindestens 18 sein." });
           return z.NEVER;
         }
         return n;
@@ -68,8 +68,8 @@ export const registerSchema = addressSchema.and(
   z.object({
     email: emailSchema,
     password: passwordSchema,
-    consent: z.literal(true, "Bitte setz hier einen Haken, sonst können wir dich nicht anmelden."),
-    adult: z.literal(true, "Mitmachen kannst du erst ab 18 Jahren."),
+    consent: z.literal(true, "Bitte setz einen Haken, sonst können wir dich nicht eintragen."),
+    adult: z.literal(true, "Du kannst dich erst ab 18 eintragen."),
   }),
 );
 
@@ -94,7 +94,7 @@ export const productSchema = z.object({
     .trim()
     .optional()
     .transform((v) => (v ? v : null))
-    .refine((v) => v === null || /^https:\/\/\S+$/.test(v), "Bitte gib eine gültige https-Bild-URL ein."),
+    .refine((v) => v === null || /^https:\/\/\S+$/.test(v), "Bitte gib eine Bild-URL mit https:// ein."),
   amazonUrl: z
     .string()
     .trim()
@@ -109,12 +109,12 @@ export const productSchema = z.object({
       if (!v) return null;
       const n = Number(v.replace(/\./g, "").replace(",", "."));
       if (!Number.isFinite(n) || n < 0) {
-        ctx.addIssue({ code: "custom", message: "Bitte gib einen gültigen Preis ein, z. B. 29,99." });
+        ctx.addIssue({ code: "custom", message: "Bitte gib einen gültigen Wert ein, z. B. 29,99." });
         return z.NEVER;
       }
       return Math.round(n * 100);
     }),
-  slots: z.coerce.number().int("Bitte eine ganze Zahl.").min(1, "Mindestens 1 Platz.").max(10000),
+  slots: z.coerce.number().int("Bitte eine ganze Zahl.").min(1, "Mindestens 1 Paket.").max(10000),
   applicationDeadline: z
     .string()
     .trim()

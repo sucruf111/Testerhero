@@ -81,6 +81,9 @@ export function deadlineLabel(dateString?: string | null) {
   return `Noch ${d} Tage`;
 }
 
+/** Zahl mit Wort in Einzahl oder Mehrzahl: plural(1, "Paket", "Pakete") ergibt "1 Paket" */
+export const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+
 export function slugify(input: string) {
   return input
     .toLowerCase()

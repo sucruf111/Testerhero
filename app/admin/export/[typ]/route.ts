@@ -10,7 +10,7 @@ import { formatDate, todayBerlin } from "@/lib/format";
 const uuid = /^[0-9a-f-]{36}$/i;
 
 export async function GET(request: NextRequest, ctx: RouteContext<"/admin/export/[typ]">) {
-  if (!(await getAdmin())) return new Response("Nicht angemeldet", { status: 401 });
+  if (!(await getAdmin())) return new Response("Nicht eingeloggt", { status: 401 });
   const { typ } = await ctx.params;
   const sp = request.nextUrl.searchParams;
   const productId = sp.get("produkt");
@@ -27,7 +27,7 @@ export async function GET(request: NextRequest, ctx: RouteContext<"/admin/export
       orderBy: [asc(schema.applications.productId), asc(schema.applications.decidedAt)],
     });
     const csv = toCsv(
-      ["Vorname", "Nachname", "Straße und Hausnummer", "Adresszusatz", "PLZ", "Ort", "Land", "E-Mail", "Telefon", "Produkt", "Ausgelost am"],
+      ["Vorname", "Nachname", "Straße und Hausnummer", "Adresszusatz", "PLZ", "Ort", "Land", "E-Mail", "Telefon", "Produkt", "Verteilt am"],
       rows.map((r) => [
         r.tester.firstName,
         r.tester.lastName,
@@ -49,7 +49,7 @@ export async function GET(request: NextRequest, ctx: RouteContext<"/admin/export
     const status = ["ready", "active", "unverified", "unsubscribed", "blocked"].find((s) => s === sp.get("status")) as TesterFilter["status"];
     const testers = await getTestersForExport({ q: sp.get("q") ?? undefined, status });
     const csv = toCsv(
-      ["Vorname", "Nachname", "E-Mail", "Straße und Hausnummer", "Adresszusatz", "PLZ", "Ort", "Land", "Telefon", "Geburtsjahr", "Status", "E-Mail bestätigt", "Angemeldet am"],
+      ["Vorname", "Nachname", "E-Mail", "Straße und Hausnummer", "Adresszusatz", "PLZ", "Ort", "Land", "Telefon", "Geburtsjahr", "Status", "E-Mail bestätigt", "Eingetragen am"],
       testers.map((t) => [
         t.firstName,
         t.lastName,

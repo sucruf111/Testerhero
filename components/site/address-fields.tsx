@@ -6,7 +6,16 @@ type Values = Record<string, string | string[] | boolean | number | null | undef
 
 const str = (v: Values[string]) => (v == null ? "" : String(v));
 
-export function AddressFields({ values = {}, errors = {} }: { values?: Values; errors?: FieldErrors }) {
+/** `short` zeigt nur, was für ein Paket nötig ist. Telefon und Geburtsjahr stehen dann unter „Meine Daten“. */
+export function AddressFields({
+  values = {},
+  errors = {},
+  short = false,
+}: {
+  values?: Values;
+  errors?: FieldErrors;
+  short?: boolean;
+}) {
   return (
     <div className="grid gap-4 sm:grid-cols-6">
       <Field label="Vorname" name="firstName" error={errors.firstName} className="sm:col-span-3">
@@ -36,12 +45,16 @@ export function AddressFields({ values = {}, errors = {} }: { values?: Values; e
           ))}
         </Select>
       </Field>
-      <Field label="Telefon" name="phone" optional hint="Nur falls der Paketdienst Fragen hat" error={errors.phone} className="sm:col-span-3">
-        <Input name="phone" type="tel" autoComplete="tel" defaultValue={str(values.phone)} />
-      </Field>
-      <Field label="Geburtsjahr" name="birthYear" optional error={errors.birthYear} className="sm:col-span-3">
-        <Input name="birthYear" inputMode="numeric" maxLength={4} placeholder="z. B. 1990" defaultValue={str(values.birthYear)} error={errors.birthYear} />
-      </Field>
+      {!short && (
+        <>
+          <Field label="Telefon" name="phone" optional hint="Nur falls der Paketdienst Fragen hat" error={errors.phone} className="sm:col-span-3">
+            <Input name="phone" type="tel" autoComplete="tel" defaultValue={str(values.phone)} />
+          </Field>
+          <Field label="Geburtsjahr" name="birthYear" optional error={errors.birthYear} className="sm:col-span-3">
+            <Input name="birthYear" inputMode="numeric" maxLength={4} placeholder="z. B. 1990" defaultValue={str(values.birthYear)} error={errors.birthYear} />
+          </Field>
+        </>
+      )}
     </div>
   );
 }

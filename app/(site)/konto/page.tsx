@@ -13,7 +13,7 @@ import { ResendVerification } from "./resend-verification";
 export const metadata: Metadata = { title: "Mein Konto" };
 
 /**
- * Das Konto ist bewusst klein gehalten: Tester sehen nur, ob sie angemeldet sind, und ihre Adresse.
+ * Das Konto ist bewusst klein gehalten: Tester sehen nur, ob sie eingetragen sind, und ihre Adresse.
  * Was in einem Paket ist, steht hier nie – das ist die Überraschung.
  */
 export default async function KontoPage({ searchParams }: PageProps<"/konto">) {
@@ -31,32 +31,28 @@ export default async function KontoPage({ searchParams }: PageProps<"/konto">) {
 
   return (
     <div className="space-y-5">
-      {params.willkommen && (
-        <Alert tone="success" title="Schön, dass du dabei bist.">
-          Wir haben dir eine E-Mail geschickt. Bitte klick auf den Link darin. Erst dann können wir dir Pakete schicken.
-        </Alert>
-      )}
       {params.passwort && <Alert tone="success">Dein neues Passwort ist gespeichert.</Alert>}
-      {params.reaktiviert && <Alert tone="success">Du bist wieder angemeldet.</Alert>}
-      {params.abgemeldet && <Alert tone="success">Du bist abgemeldet. Du bekommst keine Pakete und keine E-Mails mehr.</Alert>}
+      {params.reaktiviert && <Alert tone="success">Wieder eingetragen.</Alert>}
+      {params.abgemeldet && <Alert tone="success">Ausgetragen. Du bekommst keine Pakete und keine E-Mails mehr.</Alert>}
 
-      {tester.status === "active" && !verified && <ResendVerification email={tester.email} />}
+      {/* Der einzige Hinweis, solange die E-Mail-Adresse nicht bestätigt ist */}
+      {tester.status === "active" && !verified && (
+        <ResendVerification email={tester.email} welcome={Boolean(params.willkommen)} />
+      )}
 
       {tester.status === "blocked" && (
         <Alert tone="error">Dein Konto ist gesperrt. Du bekommst gerade keine Pakete.</Alert>
       )}
 
-      {tester.status === "active" && (
+      {tester.status === "active" && verified && (
         <Card>
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex gap-3">
               <CircleCheck className="mt-0.5 size-6 shrink-0 text-emerald-600" aria-hidden />
               <div>
-                <h2 className="font-display text-lg font-bold">{verified ? "Du bist angemeldet" : "Fast geschafft"}</h2>
+                <h2 className="font-display text-lg font-bold">Du bist eingetragen</h2>
                 <p className="mt-1 text-[15px] leading-relaxed text-ink-soft">
-                  {verified
-                    ? "Wir verlosen Überraschungspakete unter allen, die angemeldet sind. Wenn du eins bekommst, schreiben wir dir eine E-Mail. Mehr musst du nicht tun."
-                    : "Bitte bestätige noch deine E-Mail-Adresse. Danach bist du bei jeder Verlosung dabei."}
+                  Du musst nichts weiter tun. Mit etwas Glück bekommst du irgendwann ein Paket, dann schreiben wir dir eine E-Mail.
                 </p>
               </div>
             </div>
@@ -64,9 +60,9 @@ export default async function KontoPage({ searchParams }: PageProps<"/konto">) {
               <SubmitButton
                 variant="secondary"
                 size="sm"
-                confirm="Willst du dich wirklich abmelden? Du bekommst dann keine Pakete und keine E-Mails mehr."
+                confirm="Willst du dich wirklich austragen? Du bekommst keine Pakete und keine E-Mails mehr."
               >
-                Abmelden
+                Austragen
               </SubmitButton>
             </form>
           </div>
@@ -79,14 +75,14 @@ export default async function KontoPage({ searchParams }: PageProps<"/konto">) {
             <div className="flex gap-3">
               <CirclePause className="mt-0.5 size-6 shrink-0 text-muted" aria-hidden />
               <div>
-                <h2 className="font-display text-lg font-bold">Du bist abgemeldet</h2>
+                <h2 className="font-display text-lg font-bold">Du bist ausgetragen</h2>
                 <p className="mt-1 text-[15px] leading-relaxed text-ink-soft">
-                  Du bekommst keine Pakete und keine E-Mails von uns. Du kannst dich jederzeit wieder anmelden.
+                  Du bekommst keine Pakete und keine E-Mails mehr. Du kannst dich jederzeit wieder eintragen.
                 </p>
               </div>
             </div>
             <form action={reactivateAction} className="shrink-0">
-              <SubmitButton size="sm">Wieder anmelden</SubmitButton>
+              <SubmitButton size="sm">Wieder eintragen</SubmitButton>
             </form>
           </div>
         </Card>

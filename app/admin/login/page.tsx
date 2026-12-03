@@ -16,7 +16,7 @@ export default async function AdminLoginPage() {
         </div>
         <div className="mt-6 rounded-2xl bg-white p-6">
           <h1 className="font-display text-xl font-bold">Agentur-Login</h1>
-          <p className="mt-1 text-sm text-muted">Hier verwaltet ihr Produkte, Versand und Tester.</p>
+          <p className="mt-1 text-sm text-muted">Hier verwaltest du Produkte, Versand und Tester.</p>
           <AdminLoginForm />
         </div>
       </div>

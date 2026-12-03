@@ -62,7 +62,7 @@ export async function registerAction(_prev: FormState, formData: FormData): Prom
   if (existing) {
     return {
       error: "Mit dieser E-Mail-Adresse gibt es schon ein Konto.",
-      fieldErrors: { email: ["Diese Adresse ist schon registriert. Melde dich einfach an."] },
+      fieldErrors: { email: ["Mit dieser Adresse gibt es schon ein Konto. Log dich ein."] },
       values: echo,
     };
   }
@@ -145,14 +145,14 @@ export async function requestPasswordResetAction(_prev: FormState, formData: For
   // Immer dieselbe Antwort – verrät nicht, ob ein Konto existiert
   return {
     ok: true,
-    message: "Wenn es ein Konto mit dieser Adresse gibt, bekommst du gleich eine E-Mail mit einem Link.",
+    message: "Wenn es diese E-Mail-Adresse bei uns gibt, schicken wir dir gleich eine E-Mail mit Link.",
   };
 }
 
 export async function resetPasswordAction(_prev: FormState, formData: FormData): Promise<FormState> {
   const data = await verifyResetToken(String(formData.get("token") ?? ""), currentPasswordHash);
   if (!data) {
-    return { error: "Der Link ist abgelaufen oder wurde schon benutzt. Fordere bitte einen neuen an." };
+    return { error: "Der Link ist abgelaufen oder schon benutzt. Lass dir einen neuen schicken." };
   }
   const password = passwordSchema.safeParse(formData.get("password"));
   if (!password.success) {

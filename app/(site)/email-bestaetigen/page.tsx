@@ -10,10 +10,9 @@ export default async function ConfirmEmailPage({ searchParams }: PageProps<"/ema
   const result = await confirmEmail(typeof token === "string" ? token : null);
 
   return result.ok ? (
-    <AuthShell title="Geschafft!">
+    <AuthShell title="Geschafft">
       <p className="text-ink-soft">
-        Danke, {result.firstName}. Deine E-Mail-Adresse ist bestätigt und du bist jetzt dabei. Sobald du ausgelost wirst,
-        bekommst du eine E-Mail von uns.
+        Danke, {result.firstName}. Deine E-Mail-Adresse ist bestätigt. Du bist dabei. Falls du ein Paket bekommst, schreiben wir dir eine E-Mail.
       </p>
       <LinkButton href="/konto" className="mt-5">
         Zu meinem Konto

@@ -25,7 +25,7 @@ export async function confirmEmail(token: string | null) {
       .update(schema.testers)
       .set({ emailVerifiedAt: new Date() })
       .where(eq(schema.testers.id, tester.id));
-    // Neue Tester können sofort bei freien Plätzen mit ausgelost werden
+    // Neue Tester können sofort ein freies Paket bekommen
     after(() => distribute());
   }
   return { ok: true as const, firstName: tester.firstName };

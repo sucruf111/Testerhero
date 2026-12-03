@@ -5,8 +5,9 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { buttonClass } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
+import { plural } from "@/lib/format";
 
-/** Handy: Anmelde-Button bleibt unten sichtbar, sobald die Animation vorbei ist */
+/** Handy: Der Knopf zum Eintragen bleibt unten sichtbar, sobald die Animation vorbei ist */
 export function StickyCta({ freeSlots }: { freeSlots: number }) {
   const [show, setShow] = useState(false);
 
@@ -36,10 +37,10 @@ export function StickyCta({ freeSlots }: { freeSlots: number }) {
       aria-hidden={!show}
     >
       <Link href="/registrieren" className={buttonClass("primary", "lg", "w-full")} tabIndex={show ? 0 : -1}>
-        100 % kostenlos mitmachen <ArrowRight />
+        100 % kostenlos eintragen <ArrowRight />
       </Link>
       <p className="mt-1.5 text-center text-xs text-muted">
-        {freeSlots > 0 ? `Gerade noch ${freeSlots} Pakete frei` : "Kein Abo, keine Zahlungsdaten, jederzeit abmelden"}
+        {freeSlots > 0 ? `Gerade ${plural(freeSlots, "Paket", "Pakete")} zu vergeben` : "Kein Abo, keine Zahlungsdaten, jederzeit austragen"}
       </p>
     </div>
   );

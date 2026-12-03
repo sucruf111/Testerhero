@@ -78,16 +78,16 @@ export default async function AdminTesterPage({ params }: PageProps<"/admin/test
               <Row label="Geburtsjahr" value={tester.birthYear ? `${tester.birthYear} (${new Date().getFullYear() - tester.birthYear} J.)` : "–"} />
               <Row label="18+ bestätigt" value={tester.ageConfirmedAt ? "Ja" : "Nein"} />
               <Row label="Erotikprodukte" value={tester.adultOptIn && tester.ageConfirmedAt ? "Ja, erlaubt" : "Nein"} />
-              <Row label="Angemeldet seit" value={formatDate(tester.createdAt)} />
+              <Row label="Eingetragen seit" value={formatDate(tester.createdAt)} />
               <Row label="Letzter Login" value={formatDateTime(tester.lastLoginAt)} />
-              {tester.unsubscribedAt && <Row label="Abgemeldet am" value={formatDate(tester.unsubscribedAt)} />}
+              {tester.unsubscribedAt && <Row label="Ausgetragen am" value={formatDate(tester.unsubscribedAt)} />}
             </dl>
           </Panel>
 
           <Panel title="Interne Notiz">
             <form action={updateTesterNoteAction} className="space-y-3">
               <input type="hidden" name="testerId" value={tester.id} />
-              <Textarea name="adminNote" rows={4} defaultValue={tester.adminNote ?? ""} placeholder="Nur für euch sichtbar" />
+              <Textarea name="adminNote" rows={4} defaultValue={tester.adminNote ?? ""} placeholder="Nur im Team sichtbar" />
               <SubmitButton variant="secondary" size="sm">
                 Notiz speichern
               </SubmitButton>
@@ -105,7 +105,7 @@ export default async function AdminTesterPage({ params }: PageProps<"/admin/test
                   status="blocked"
                   icon={<Ban />}
                   label="Sperren"
-                  confirm="Tester sperren? Noch nicht verschickte Pakete werden neu ausgelost."
+                  confirm="Tester sperren? Noch nicht verschickte Pakete werden neu verteilt."
                 />
               )}
               <form action={deleteTesterAction}>
@@ -128,7 +128,7 @@ export default async function AdminTesterPage({ params }: PageProps<"/admin/test
                   <thead className="border-b border-line">
                     <tr>
                       <th className={th}>Produkt</th>
-                      <th className={th}>Ausgelost</th>
+                      <th className={th}>Verteilt</th>
                       <th className={th}>Versand</th>
                       <th className={th}>Status</th>
                     </tr>

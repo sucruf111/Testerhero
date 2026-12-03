@@ -46,7 +46,7 @@ export async function saveProductAction(_prev: FormState, formData: FormData): P
   const values = formValues(formData);
   const parsed = productSchema.safeParse(values);
   if (!parsed.success) {
-    return { error: "Bitte die markierten Felder prüfen.", fieldErrors: fieldErrorsOf(parsed.error), values };
+    return { error: "Bitte prüfe die markierten Felder.", fieldErrors: fieldErrorsOf(parsed.error), values };
   }
   const { retailPrice, ...data } = parsed.data;
   let imageUrl = data.imageUrl;
@@ -54,19 +54,19 @@ export async function saveProductAction(_prev: FormState, formData: FormData): P
   const file = formData.get("imageFile");
   if (file instanceof File && file.size > 0) {
     if (!file.type.startsWith("image/")) {
-      return { fieldErrors: { imageFile: ["Bitte ein Bild hochladen (JPG, PNG oder WebP)."] }, values };
+      return { fieldErrors: { imageFile: ["Falsches Format. Lade JPG, PNG oder WebP hoch."] }, values };
     }
     if (file.size > 4 * 1024 * 1024) {
-      return { fieldErrors: { imageFile: ["Das Bild darf maximal 4 MB groß sein."] }, values };
+      return { fieldErrors: { imageFile: ["Bild zu groß. Höchstens 4 MB erlaubt."] }, values };
     }
     if (!isBlobConfigured()) {
-      return { fieldErrors: { imageFile: ["Bild-Upload ist noch nicht eingerichtet. Bitte eine Bild-URL eintragen."] }, values };
+      return { fieldErrors: { imageFile: ["Bild-Upload ist noch nicht eingerichtet. Bitte gib eine Bild-URL ein."] }, values };
     }
     try {
       imageUrl = await uploadImage(file);
     } catch (error) {
       console.error(error);
-      return { fieldErrors: { imageFile: ["Upload hat nicht geklappt. Bitte noch mal versuchen."] }, values };
+      return { fieldErrors: { imageFile: ["Upload hat nicht geklappt. Bitte versuche es erneut."] }, values };
     }
   }
 
@@ -115,7 +115,7 @@ export async function setProductStatusAction(formData: FormData) {
   redirect(`/admin/produkte/${id}?verteilt=${result.assigned}`);
 }
 
-/** Freie Plätze sofort neu auslosen (z. B. nachdem neue Tester dazugekommen sind) */
+/** Freie Plätze sofort neu verteilen (z. B. nachdem neue Tester dazugekommen sind) */
 export async function distributeNowAction(formData: FormData) {
   await requireAdmin();
   const id = formData.get("id");
@@ -242,7 +242,7 @@ export async function saveSettingsAction(_prev: FormState, formData: FormData): 
   const values = formValues(formData);
   const parsed = settingsSchema.safeParse(values);
   if (!parsed.success) {
-    return { error: "Bitte die markierten Felder prüfen.", fieldErrors: fieldErrorsOf(parsed.error), values };
+    return { error: "Bitte prüfe die markierten Felder.", fieldErrors: fieldErrorsOf(parsed.error), values };
   }
   await db
     .insert(schema.settings)

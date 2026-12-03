@@ -12,7 +12,7 @@ export default function DatenschutzPage() {
       </section>
       <section>
         <h2>2. Welche Daten wir speichern</h2>
-        <p>Wenn du dich bei TesterHero anmeldest, speichern wir:</p>
+        <p>Wenn du dich bei TesterHero einträgst, speichern wir:</p>
         <ul>
           <li>Name, E-Mail-Adresse und Lieferadresse</li>
           <li>Telefonnummer und Geburtsjahr, wenn du sie angibst</li>
@@ -23,7 +23,7 @@ export default function DatenschutzPage() {
       <section>
         <h2>3. Wofür wir die Daten nutzen</h2>
         <ul>
-          <li>Um Pakete auszulosen und an deine Adresse zu schicken (Art. 6 Abs. 1 lit. b DSGVO)</li>
+          <li>Um Pakete zu verteilen und an deine Adresse zu senden (Art. 6 Abs. 1 lit. b DSGVO)</li>
           <li>Um dir E-Mails zu deinen Paketen zu schicken (Art. 6 Abs. 1 lit. b DSGVO)</li>
         </ul>
       </section>
@@ -36,19 +36,19 @@ export default function DatenschutzPage() {
       </section>
       <section>
         <h2>5. Wie lange wir die Daten speichern</h2>
-        <p>So lange du angemeldet bist. Wenn du dein Konto löschst, löschen wir alle deine Daten sofort.</p>
+        <p>Solange du ein Konto hast. Wenn du dein Konto löschst, löschen wir alle deine Daten sofort.</p>
       </section>
       <section>
         <h2>6. Deine Rechte</h2>
         <p>
-          Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch sowie das Recht,
-          eine erteilte Einwilligung jederzeit zu widerrufen. Dein Profil kannst du jederzeit selbst bearbeiten oder löschen. Außerdem kannst du dich bei einer
+          Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Du kannst
+          eine erteilte Einwilligung jederzeit widerrufen. Dein Konto kannst du jederzeit selbst bearbeiten oder löschen. Außerdem kannst du dich bei einer
           Datenschutz-Aufsichtsbehörde beschweren.
         </p>
       </section>
       <section>
         <h2>7. Cookies</h2>
-        <p>Wir nutzen nur ein Cookie für den Login. Wir verfolgen nicht, was du auf der Seite machst.</p>
+        <p>Wir nutzen nur ein Cookie zum Einloggen. Wir verfolgen nicht, was du auf der Seite machst.</p>
       </section>
     </LegalPage>
   );

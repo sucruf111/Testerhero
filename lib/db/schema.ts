@@ -27,7 +27,7 @@ export const productStatus = dbSchema.enum("product_status", ["draft", "active",
 
 /**
  * Ablauf eines Pakets (Überraschungsbox):
- * accepted (ausgelost) → shipped (versendet)
+ * accepted (zugeteilt) → shipped (versendet)
  * Abzweigungen: rejected (von der Agentur storniert) · withdrawn (Tester abgemeldet oder gesperrt)
  * pending, received und reviewed werden nicht mehr vergeben. Sie bleiben im Enum, damit Altdaten gültig bleiben.
  */

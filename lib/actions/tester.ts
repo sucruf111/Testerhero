@@ -39,7 +39,7 @@ export async function updateProfileAction(_prev: FormState, formData: FormData):
       columns: { id: true },
     });
     if (taken) {
-      return { fieldErrors: { email: ["Diese E-Mail-Adresse wird schon für ein anderes Konto benutzt."] }, values };
+      return { fieldErrors: { email: ["Diese E-Mail-Adresse gehört schon zu einem anderen Konto."] }, values };
     }
   }
 
@@ -93,13 +93,13 @@ export async function unsubscribeAction(_prev: FormState, formData: FormData): P
     testerId = (await getCurrentTester())?.id ?? null;
   }
   if (!testerId) {
-    return { error: "Der Link funktioniert leider nicht. Melde dich an, dann kannst du dich im Profil abmelden." };
+    return { error: "Der Link funktioniert leider nicht. Log dich ein, dann kannst du dich im Konto austragen." };
   }
 
   // bewusst kein revalidatePath: die Seite soll die Bestätigung zeigen statt neu zu rendern
   await unsubscribeTester(testerId);
   after(() => distribute());
-  return { ok: true, message: "Erledigt. Du bist abgemeldet und bekommst keine Pakete und keine E-Mails mehr von uns." };
+  return { ok: true, message: "Erledigt. Du bist ausgetragen und bekommst keine Pakete und keine E-Mails mehr." };
 }
 
 /** Abmelden direkt im Konto */
@@ -158,7 +158,7 @@ export async function updateAdultPreferenceAction(_prev: FormState, formData: Fo
     })
     .where(eq(schema.testers.id, tester.id));
 
-  // Wer neu zustimmt, kann sofort für freie Plätze ausgelost werden
+  // Wer neu zustimmt, kann sofort ein freies Paket bekommen
   if (optIn) after(() => distribute());
 
   revalidatePath("/konto", "layout");

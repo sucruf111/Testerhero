@@ -7,7 +7,7 @@ import { verifyUnsubscribeToken } from "@/lib/auth/tokens";
 import { db, schema } from "@/lib/db";
 import { UnsubscribeForm } from "./unsubscribe-form";
 
-export const metadata: Metadata = { title: "Abmelden", robots: { index: false } };
+export const metadata: Metadata = { title: "Austragen", robots: { index: false } };
 
 export default async function UnsubscribePage({ searchParams }: PageProps<"/abmelden">) {
   const { token } = await searchParams;
@@ -30,23 +30,21 @@ export default async function UnsubscribePage({ searchParams }: PageProps<"/abme
   if (!tester) {
     return (
       <AuthShell
-        title="Abmelden"
-        subtitle={tokenValue ? "Der Link funktioniert leider nicht." : "Log dich ein, dann kannst du dich abmelden."}
+        title="Austragen"
+        subtitle={tokenValue ? "Der Link funktioniert leider nicht." : "Log dich ein, dann kannst du dich austragen."}
       >
         <LinkButton href="/anmelden?weiter=/abmelden" className="w-full">
           Einloggen
         </LinkButton>
-        <p className="mt-4 text-sm text-muted">Du kommst nicht mehr in dein Konto? Antworte einfach auf eine unserer E-Mails.</p>
       </AuthShell>
     );
   }
 
   if (tester.status !== "active") {
     return (
-      <AuthShell title="Du bist abgemeldet">
+      <AuthShell title="Du bist ausgetragen">
         <p className="text-ink-soft">
-          Hallo {tester.firstName}, du bekommst keine Pakete und keine E-Mails mehr von uns. Wenn du doch wieder mitmachen willst,
-          log dich ein.
+          Hallo {tester.firstName}, du bekommst keine Pakete und keine E-Mails mehr. Wenn du dich wieder eintragen willst, log dich ein.
         </p>
         <LinkButton href="/konto" variant="secondary" className="mt-5">
           Zu meinem Konto
@@ -56,8 +54,8 @@ export default async function UnsubscribePage({ searchParams }: PageProps<"/abme
   }
 
   return (
-    <AuthShell title="Abmelden" subtitle={`Hallo ${tester.firstName}, möchtest du keine Pakete mehr bekommen?`}>
-      <UnsubscribeForm token={tokenValue} />
+    <AuthShell title="Austragen">
+      <UnsubscribeForm token={tokenValue} firstName={tester.firstName} />
     </AuthShell>
   );
 }

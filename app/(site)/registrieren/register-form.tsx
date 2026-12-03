@@ -28,7 +28,7 @@ export function RegisterForm() {
 
       <div>
         <p className="mb-3 text-sm font-semibold">Lieferadresse</p>
-        <AddressFields values={v} errors={e} />
+        <AddressFields values={v} errors={e} short />
       </div>
 
       <div>

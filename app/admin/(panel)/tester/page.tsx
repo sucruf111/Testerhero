@@ -62,7 +62,7 @@ export default async function AdminTestersPage({ searchParams }: PageProps<"/adm
             { href: qs({ status: undefined }), label: "Alle", active: !status },
             { href: qs({ status: "ready" }), label: "Bekommen Pakete", active: status === "ready" },
             { href: qs({ status: "unverified" }), label: "Unbestätigt", active: status === "unverified" },
-            { href: qs({ status: "unsubscribed" }), label: "Abgemeldet", active: status === "unsubscribed" },
+            { href: qs({ status: "unsubscribed" }), label: "Ausgetragen", active: status === "unsubscribed" },
             { href: qs({ status: "blocked" }), label: "Gesperrt", active: status === "blocked" },
           ]}
         />
@@ -79,14 +79,14 @@ export default async function AdminTestersPage({ searchParams }: PageProps<"/adm
       </div>
 
       <p className="mt-3 text-[13px] text-muted">
-        Für Excel oder Google Sheets: auf „Name + Adresse kopieren“ klicken und in der Tabelle einfügen (Strg+V). Jede Angabe landet in einer
-        eigenen Spalte. Kopiert wird immer die Liste, die du gerade siehst.
+        Für Excel oder Google Sheets: Klicke auf „Name + Adresse kopieren“ und füge alles dort ein (Strg+V). Jede Angabe landet in einer eigenen
+        Spalte. Du kopierst immer die Liste, die du gerade siehst.
       </p>
 
       <div className="mt-3">
         {testers.length === 0 ? (
           <EmptyState icon={<UsersRound />} title="Keine Tester gefunden">
-            {q || status ? "Versuch es mit einer anderen Suche." : "Sobald sich jemand anmeldet, steht er hier."}
+            {q || status ? "Passe Suche oder Filter an." : "Wer sich einträgt, erscheint hier."}
           </EmptyState>
         ) : (
           <div className="overflow-x-auto rounded-xl border border-line bg-white">

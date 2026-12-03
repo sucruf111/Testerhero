@@ -1,11 +1,11 @@
 import { Check } from "lucide-react";
-import { RoundPanel } from "@/components/fomo/round-panel";
 import { StickyCta } from "@/components/fomo/sticky-cta";
 import { Story } from "@/components/story/story";
 import { LinkButton } from "@/components/ui/button";
 import { Alert } from "@/components/ui/form";
 import { getCurrentTester } from "@/lib/auth/session";
 import { getSettings } from "@/lib/claims";
+import { plural } from "@/lib/format";
 import { getPublicStats } from "@/lib/public-stats";
 
 export default async function HomePage({ searchParams }: PageProps<"/">) {
@@ -16,55 +16,44 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
     searchParams,
   ]);
 
+  const pakete = plural(settings.maxClaimsPerWindow, "Paket", "Pakete");
+  const tage = plural(settings.claimWindowDays, "Tag", "Tagen");
+
   const rules = [
-    "Die Pakete verlosen wir unter allen, die angemeldet sind und ihre E-Mail-Adresse bestätigt haben.",
-    `Du bekommst höchstens ${settings.maxClaimsPerWindow} Pakete in ${settings.claimWindowDays} Tagen.`,
-    "Du bekommst nie zweimal dasselbe Produkt. Das gilt auch für alle, die mit dir zusammenwohnen.",
-    "Was im Paket ist, darfst du behalten. Du musst nichts zurückschicken und nichts dafür tun.",
-    "Erotikprodukte bekommst du nur, wenn du sie ausdrücklich erlaubst. Mitmachen kannst du ab 18.",
-    "Du kannst dich jederzeit abmelden. Dann bekommst du keine Pakete und keine E-Mails mehr.",
+    "Wer ein Paket bekommt, entscheidet der Zufall. Es gibt keinen Anspruch darauf und keinen festen Zeitpunkt.",
+    "Was im Paket ist, darfst du behalten. Du musst nichts bewerten, nichts ausfüllen und nichts zurückschicken.",
+    "Eintragen kannst du dich ab 18 Jahren. Wir liefern nach Deutschland, Österreich und in die Schweiz.",
+    "Du kannst dich jederzeit austragen. Danach bekommst du keine Pakete und keine E-Mails mehr.",
   ];
 
   const faqs = [
     {
-      q: "Ist das wirklich kostenlos?",
-      a: "Ja, zu 100 %. Du zahlst nichts für das Produkt und nichts für den Versand. Es gibt kein Abo, und wir fragen nie nach Bank- oder Kartendaten.",
+      q: "Ist TesterHero wirklich kostenlos?",
+      a: "Ja, 100 % kostenlos. Du zahlst nichts für das Produkt und nichts für den Versand. Es gibt kein Abo, und wir fragen nie nach Bank- oder Zahlungsdaten.",
     },
     {
-      q: "Wie läuft das ab?",
-      a: "Du meldest dich kostenlos an, bestätigst deine E-Mail-Adresse und hinterlegst deine Lieferadresse. Das war es schon. Wirst du ausgelost, kommt ein Paket zu dir.",
-    },
-    {
-      q: "Muss ich etwas dafür tun?",
-      a: "Nein. Du musst nichts bewerten, nichts ausfüllen und nichts zurückschicken. Pack das Paket aus und behalte, was drin ist.",
-    },
-    {
-      q: "Woher kommen die Produkte?",
-      a: "Von Herstellern und Händlern, mit denen wir zusammenarbeiten. Sie stellen die Produkte zur Verfügung. Dich kostet das nichts.",
+      q: "Bekomme ich auf jeden Fall ein Paket?",
+      a: `Nein. Der Zufall entscheidet, ob und wann du ein Paket bekommst. Es kann sein, dass lange oder nie eins kommt. Pro Person gibt es höchstens ${pakete} in ${tage}. Jedes Produkt geht pro Adresse nur an eine Person und nie zweimal an dich.`,
     },
     {
       q: "Was ist in den Paketen?",
-      a: "Neue Produkte aus Haushalt, Garten, Gesundheit, Pflege, Sport und mehr. Der Wert liegt meist zwischen 5 und 50 Euro. Was du bekommst, entscheidet das Los. Vorher verraten wir es nicht.",
+      a: "Neue Produkte aus Bereichen wie Haushalt, Garten, Gesundheit, Pflege oder Sport. Vorher verraten wir nicht, was drin ist. Ist ein Paket für dich vorgesehen, schreiben wir dir eine E-Mail. Eine zweite kommt beim Versand, ohne Sendungsnummer.",
     },
     {
-      q: "Wie groß sind meine Chancen?",
-      a: `Das hängt davon ab, wie viele Produkte es gerade gibt und wie viele mitmachen. Pro Produkt gibt es nur eine begrenzte Zahl an Paketen. Mehr als ${settings.maxClaimsPerWindow} Pakete in ${settings.claimWindowDays} Tagen bekommt niemand, damit alle eine Chance haben.`,
-    },
-    {
-      q: "Woher weiß ich, dass ich ein Paket bekomme?",
-      a: "Wir schreiben dir eine E-Mail, sobald du ausgelost wurdest, und noch eine, wenn das Paket unterwegs ist.",
+      q: "Woher kommen die Produkte?",
+      a: "Von Herstellern und Händlern, mit denen wir zusammenarbeiten. Sie geben uns die Produkte. Dich kostet das nichts.",
     },
     {
       q: "Bekomme ich auch Erotikprodukte?",
-      a: "Nur wenn du das willst. Bei der Anmeldung oder später in deinem Konto kannst du ankreuzen, dass du auch Erotikprodukte wie Gleitgel oder Massageöl bekommen möchtest. Ohne diesen Haken bekommst du nie so ein Paket.",
+      a: "Nur wenn du das ausdrücklich willst. Beim Eintragen oder später im Konto kannst du dafür einen Haken setzen. Gemeint sind Produkte wie Gleitgel oder Massageöl. Ohne Haken bekommst du nie so ein Paket.",
     },
     {
-      q: "Was macht ihr mit meiner Adresse?",
-      a: "Wir nutzen sie nur, um dir Pakete zu schicken. Wir verkaufen sie nicht und geben sie nicht für Werbung weiter.",
+      q: "Was passiert mit meiner Adresse?",
+      a: "Wir nutzen deine Lieferadresse nur für den Versand der Pakete. Wir verkaufen sie nicht und geben sie nicht für Werbung weiter.",
     },
     {
-      q: "Wie melde ich mich wieder ab?",
-      a: "In jeder E-Mail von uns ist ein Link zum Abmelden. Du kannst dich auch in deinem Konto abmelden oder das Konto ganz löschen.",
+      q: "Wie trage ich mich wieder aus?",
+      a: "Jederzeit im Konto oder über den Link in unseren E-Mails zu Paketen. Danach schicken wir dir keine Pakete und keine E-Mails mehr. Dein Konto bleibt für später bestehen. Ganz löschen kannst du es unter „Meine Daten“.",
     },
   ];
 
@@ -85,17 +74,10 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
 
       <Story loggedIn={Boolean(tester)} freeSlots={stats.freeSlots} />
 
-      <RoundPanel
-        stats={stats}
-        maxClaims={settings.maxClaimsPerWindow}
-        windowDays={settings.claimWindowDays}
-        loggedIn={Boolean(tester)}
-      />
-
-      {/* Regeln + Fragen */}
+      {/* Das Wichtigste + Fragen */}
       <section id="fragen" className="mx-auto mt-14 grid max-w-6xl scroll-mt-20 gap-8 px-4 sm:px-6 lg:grid-cols-[22rem_1fr]">
         <div id="regeln" className="self-start rounded-2xl bg-ink p-6 text-white">
-          <h2 className="font-display text-xl font-bold">Die Regeln</h2>
+          <h2 className="font-display text-xl font-bold">Das Wichtigste</h2>
           <ul className="mt-4 space-y-2.5 text-sm text-white/80">
             {rules.map((r) => (
               <li key={r} className="flex gap-2.5">
@@ -106,7 +88,7 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
           </ul>
           {!tester && (
             <LinkButton href="/registrieren" className="mt-6 w-full">
-              100 % kostenlos mitmachen
+              100 % kostenlos eintragen
             </LinkButton>
           )}
         </div>

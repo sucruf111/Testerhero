@@ -50,7 +50,7 @@ export default async function AdminProductsPage({ searchParams }: PageProps<"/ad
       <div className="mt-4">
         {products.length === 0 ? (
           <EmptyState icon={<PackagePlus />} title="Noch keine Produkte" action={<LinkButton href="/admin/produkte/neu">Produkt anlegen</LinkButton>}>
-            Leg ein Produkt an. Sobald es aktiv ist, wird es an Tester verteilt.
+            Lege ein Produkt an. Ist es aktiv, verteilt das System es an Tester.
           </EmptyState>
         ) : (
           <div className="overflow-x-auto rounded-xl border border-line bg-white">

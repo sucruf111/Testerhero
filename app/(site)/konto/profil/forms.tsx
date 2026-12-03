@@ -86,7 +86,7 @@ export function DeleteAccountForm() {
   return (
     <div>
       <h2 className="font-semibold text-red-700">Konto löschen</h2>
-      <p className="mt-1 text-sm text-muted">Löscht dein Konto und alle deine Daten. Das kann man nicht rückgängig machen.</p>
+      <p className="mt-1 text-sm text-muted">Du kannst dein Konto und alle Daten löschen. Danach sind sie für immer weg.</p>
       {!open ? (
         <Button variant="ghost" size="sm" className="mt-2 -ml-3 text-red-700 hover:bg-red-50 hover:text-red-800" onClick={() => setOpen(true)}>
           Konto löschen …

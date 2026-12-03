@@ -30,7 +30,7 @@ export function SettingsForm({ values }: { values: Record<string, string> }) {
       </fieldset>
 
       <p className="rounded-lg bg-cream p-3 text-[13px] text-muted">
-        Immer gilt: Niemand bekommt dasselbe Produkt zweimal, und pro Adresse geht jedes Produkt nur an eine Person.
+        Immer gilt: Niemand bekommt dasselbe Produkt zweimal. Pro Adresse geht jedes Produkt nur an eine Person.
       </p>
 
       <SubmitButton pendingText="Einen Moment …">Speichern</SubmitButton>

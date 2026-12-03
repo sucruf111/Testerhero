@@ -4,7 +4,7 @@ import { db, schema } from "@/lib/db";
 
 /**
  * Abmelden: keine Pakete und keine E-Mails mehr.
- * Reservierte, noch nicht verschickte Pakete werden freigegeben und neu ausgelost.
+ * Reservierte, noch nicht verschickte Pakete werden freigegeben und neu verteilt.
  */
 export async function unsubscribeTester(testerId: string) {
   await db.transaction(async (tx) => {

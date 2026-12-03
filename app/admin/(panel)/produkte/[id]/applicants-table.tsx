@@ -28,7 +28,7 @@ export function ApplicantsTable({ apps }: { apps: Apps }) {
             value="rejected"
             size="sm"
             variant="secondary"
-            confirm="Markierte Pakete stornieren? Die Plätze werden neu ausgelost."
+            confirm="Markierte Pakete stornieren? Die Plätze werden neu verteilt."
           >
             <X /> Stornieren
           </SubmitButton>
@@ -73,7 +73,7 @@ export function ApplicantsTable({ apps }: { apps: Apps }) {
                       · {t.postalCode} {t.city}
                     </span>
                   </p>
-                  <p className="text-xs text-muted">Ausgelost am {formatDate(app.decidedAt ?? app.createdAt)}</p>
+                  <p className="text-xs text-muted">Verteilt am {formatDate(app.decidedAt ?? app.createdAt)}</p>
                 </div>
                 <div className="ml-auto flex shrink-0 items-center gap-1.5 lg:ml-0">
                   <Badge tone={s.tone}>{s.label}</Badge>
@@ -108,7 +108,7 @@ function RowActions({ app, disabled }: { app: Apps[number]; disabled: boolean })
           <form action={updateApplicationAction}>
             {hidden}
             <input type="hidden" name="status" value="rejected" />
-            <SubmitButton variant="ghost" size="sm" className="px-2 text-muted" confirm="Paket stornieren? Der Platz wird neu ausgelost." aria-label="Stornieren" title="Stornieren">
+            <SubmitButton variant="ghost" size="sm" className="px-2 text-muted" confirm="Paket stornieren? Der Platz wird neu verteilt." aria-label="Stornieren" title="Stornieren">
               <X />
             </SubmitButton>
           </form>
@@ -119,9 +119,9 @@ function RowActions({ app, disabled }: { app: Apps[number]; disabled: boolean })
     case "reviewed":
       return <p className="text-[13px] text-muted lg:text-right">Versendet am {formatDate(app.shippedAt)}</p>;
     case "rejected":
-      return <p className="text-[13px] text-muted lg:text-right">Von euch storniert</p>;
+      return <p className="text-[13px] text-muted lg:text-right">Von der Agentur storniert</p>;
     case "withdrawn":
-      return <p className="text-[13px] text-muted lg:text-right">Tester hat sich abgemeldet oder wurde gesperrt</p>;
+      return <p className="text-[13px] text-muted lg:text-right">Tester hat sich ausgetragen oder ist gesperrt</p>;
     default:
       return null;
   }

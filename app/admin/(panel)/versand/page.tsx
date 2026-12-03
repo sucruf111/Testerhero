@@ -46,7 +46,7 @@ export default async function ShippingPage() {
     <div>
       <PageHeader
         title="Versand"
-        description="Diese Pakete wurden ausgelost und müssen noch verschickt werden. Adressen lassen sich kopieren und in Excel oder Google Sheets einfügen."
+        description="Diese Pakete sind verteilt und noch nicht verschickt. Du kannst die Adressen kopieren und in Excel oder Google Sheets einfügen."
         actions={
           queue.length > 0 && (
             <>
@@ -67,7 +67,7 @@ export default async function ShippingPage() {
 
       {queue.length === 0 ? (
         <EmptyState icon={<PackageCheck />} title="Alles verschickt">
-          Sobald neue Pakete ausgelost werden, stehen die Adressen hier.
+          Sobald neue Pakete verteilt werden, stehen die Adressen hier.
         </EmptyState>
       ) : (
         <div className="space-y-4">
@@ -132,7 +132,7 @@ export default async function ShippingPage() {
                           <div className="text-sm text-muted">
                             {t.phone && <p>Tel. {t.phone}</p>}
                             <p>{t.email}</p>
-                            <p className="mt-1 text-xs">Ausgelost am {formatDate(app.decidedAt)}</p>
+                            <p className="mt-1 text-xs">Verteilt am {formatDate(app.decidedAt)}</p>
                             <CopyAddress text={lines.join("\n")} />
                           </div>
                         </div>

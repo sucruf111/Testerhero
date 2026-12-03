@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/site/legal-page";
 import { getSettings } from "@/lib/claims";
+import { plural } from "@/lib/format";
 
 export const metadata: Metadata = { title: "Teilnahmebedingungen" };
 
@@ -18,17 +19,17 @@ export default async function TeilnahmebedingungenPage() {
       <section>
         <h2>2. Wie die Pakete verteilt werden</h2>
         <p>
-          Wenn es ein neues Produkt gibt, losen wir per Zufall aus, wer es bekommt. Mitlosen kann, wer angemeldet ist und seine E-Mail-Adresse
-          bestätigt hat. Einen Anspruch auf ein Paket gibt es nicht.
+          Wir verteilen Pakete per Zufall an Personen, die eingetragen sind und ihre E-Mail-Adresse bestätigt haben. Feste Termine gibt es nicht. Es gibt keinen Anspruch auf ein Paket, auf ein bestimmtes Produkt oder auf einen bestimmten Zeitpunkt.
         </p>
         <ul>
           <li>
-            Pro Person gibt es höchstens {settings.maxClaimsPerWindow} Pakete in {settings.claimWindowDays} Tagen.
+            Pro Person gibt es höchstens {plural(settings.maxClaimsPerWindow, "Paket", "Pakete")} in{" "}
+            {plural(settings.claimWindowDays, "Tag", "Tagen")}.
           </li>
           <li>Niemand bekommt dasselbe Produkt zweimal. Das gilt auch für Personen mit derselben Adresse.</li>
           <li>
-            Erotikprodukte bekommt nur, wer bestätigt hat, mindestens 18 Jahre alt zu sein, und sie in seinem Konto ausdrücklich erlaubt
-            hat. Diese Erlaubnis kann man jederzeit zurücknehmen.
+            Erotikprodukte bekommst du nur, wenn du bestätigt hast, mindestens 18 Jahre alt zu sein, und sie im Konto ausdrücklich
+            erlaubst. Diese Erlaubnis kannst du jederzeit zurücknehmen.
           </li>
         </ul>
       </section>
@@ -40,10 +41,9 @@ export default async function TeilnahmebedingungenPage() {
         </p>
       </section>
       <section>
-        <h2>4. Abmelden</h2>
+        <h2>4. Austragen</h2>
         <p>
-          Du kannst dich jederzeit über den Link in unseren E-Mails oder in deinem Konto abmelden. Dann bekommst du keine Pakete und keine
-          E-Mails mehr. Dein Konto kannst du dort auch ganz löschen.
+          Du kannst dich jederzeit im Konto oder per Link in E-Mails zu Paketen austragen. Dann bekommst du keine Pakete und keine E-Mails mehr. Dein Konto kannst du unter „Meine Daten“ löschen.
         </p>
       </section>
       <section>

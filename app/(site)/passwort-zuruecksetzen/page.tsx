@@ -19,7 +19,7 @@ export default async function ResetPasswordPage({ searchParams }: PageProps<"/pa
         <div>
           <p className="text-ink-soft">Der Link ist abgelaufen oder wurde schon benutzt.</p>
           <LinkButton href="/passwort-vergessen" className="mt-4">
-            Neuen Link anfordern
+            Neuen Link schicken
           </LinkButton>
         </div>
       )}

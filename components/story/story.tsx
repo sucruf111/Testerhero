@@ -5,26 +5,27 @@ import { useEffect, useRef } from "react";
 import { ArrowRight, Check, ChevronDown } from "lucide-react";
 import { buttonClass } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
+import { plural } from "@/lib/format";
 import type { FrameInfo, StoryEngine } from "./engine";
 import { BoxPoster } from "./poster";
 import { pickRandomProducts, type ExampleProduct } from "./products";
 
 const STEPS = [
   {
-    title: "Kostenlos anmelden",
+    title: "Kostenlos eintragen",
     text: "Leg ein Konto an und bestätige deine E-Mail-Adresse. Das kostet nichts, und du brauchst keine Bankdaten.",
   },
   {
     title: "Adresse hinterlegen",
-    text: "Sag uns, wohin dein Paket soll. Der Versand ist kostenlos. Die Adresse nutzen wir nur dafür.",
+    text: "Sag uns, wohin wir ein Paket schicken können. Der Versand ist kostenlos. Die Adresse nutzen wir nur dafür.",
   },
   {
-    title: "Paket bekommen und behalten",
-    text: "Wir verlosen Überraschungspakete. Wirst du ausgelost, kommt eins zu dir. Was drin ist, siehst du beim Auspacken. Alles gehört dir.",
+    title: "Vielleicht kommt ein Paket",
+    text: "Wenn wir Pakete haben, entscheidet der Zufall. Mit etwas Glück schicken wir dir eins. Was drin ist, darfst du behalten.",
   },
 ];
 
-const TRUST = ["Kein Abo", "Keine Zahlungsdaten", "Versand kostenlos", "Jederzeit abmelden"];
+const TRUST = ["Kein Abo", "Keine Zahlungsdaten", "Versand kostenlos", "Jederzeit austragen"];
 
 /** Sichtbarkeitsfenster der drei Schritte auf der Zeitachse der 3D-Szene */
 const WINDOWS: [number, number][] = [
@@ -214,7 +215,7 @@ export function Story({ loggedIn, freeSlots }: { loggedIn: boolean; freeSlots: n
   }, []);
 
   const ctaHref = loggedIn ? "/konto" : "/registrieren";
-  const ctaLabel = loggedIn ? "Zu meinem Konto" : "100 % kostenlos mitmachen";
+  const ctaLabel = loggedIn ? "Zu meinem Konto" : "100 % kostenlos eintragen";
 
   return (
     <section ref={sectionRef} id="so-gehts" className="story" aria-label="So funktioniert TesterHero">
@@ -230,14 +231,13 @@ export function Story({ loggedIn, freeSlots }: { loggedIn: boolean; freeSlots: n
                   <span className="absolute inline-flex size-full animate-ping rounded-full bg-coral-400 opacity-60" />
                   <span className="relative inline-flex size-2 rounded-full bg-coral-500" />
                 </span>
-                {freeSlots > 0 ? `Gerade noch ${freeSlots} Pakete frei` : "Plätze pro Produkt begrenzt"}
+                {freeSlots > 0 ? `Gerade ${plural(freeSlots, "Paket", "Pakete")} zu vergeben` : "Pakete gibt es per Zufall"}
               </p>
               <h1 className="font-display text-[clamp(1.9rem,9vw,2.6rem)] leading-[1.04] font-bold tracking-tight sm:text-6xl lg:text-[4.2rem]">
-                Produkte testen. <span className="block text-coral-500">100 % kostenlos.</span>
+                Neue Produkte. <span className="block text-coral-500">100 % kostenlos.</span>
               </h1>
               <p className="mt-3 max-w-lg text-[16px] leading-relaxed text-ink-soft sm:mt-4 sm:text-[17px]">
-                Melde dich an und hinterlege deine Adresse. Mit etwas Glück schicken wir dir ein Überraschungspaket. Was
-                drin ist, darfst du behalten.
+                Trag dich ein. Mit etwas Glück schicken wir dir irgendwann ein Überraschungspaket, das du behalten darfst. Du kannst dich jederzeit wieder austragen.
               </p>
               <div className="mt-5 flex flex-wrap gap-2.5 md:mt-6">
                 <Link href={ctaHref} className={buttonClass("primary", "lg", "shadow-glow")}>
@@ -268,7 +268,7 @@ export function Story({ loggedIn, freeSlots }: { loggedIn: boolean; freeSlots: n
         </div>
 
         <div ref={hintRef} className="story-scrollhint absolute inset-x-0 bottom-6 z-10 flex flex-col items-center text-xs font-semibold text-ink-soft">
-          Scroll, um zu sehen, wie es geht
+          Scroll nach unten: So geht es
           <ChevronDown className="mt-1 size-4" />
         </div>
 

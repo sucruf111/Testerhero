@@ -58,7 +58,7 @@ export function MobileNav({ links, loggedIn, logout }: Props) {
                   Einloggen
                 </Link>
                 <Link href="/registrieren" className={buttonClass("primary")}>
-                  Mitmachen
+                  Kostenlos eintragen
                 </Link>
               </>
             )}
