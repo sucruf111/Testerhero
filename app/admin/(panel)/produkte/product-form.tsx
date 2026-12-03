@@ -56,21 +56,15 @@ export function ProductForm({ initial = {}, blobEnabled }: { initial?: ProductFo
                 ))}
               </Select>
             </Field>
-            <Field label="Kurzbeschreibung" name="shortDescription" hint="Ein, zwei Sätze. Sehen Tester nach dem Auspacken." error={e.shortDescription} className="sm:col-span-2">
-              <Textarea name="shortDescription" rows={2} maxLength={220} required defaultValue={v.shortDescription ?? ""} error={e.shortDescription} className="min-h-0" />
-            </Field>
-            <Field label="Beschreibung" name="description" error={e.description} className="sm:col-span-2">
-              <Textarea name="description" rows={5} required defaultValue={v.description ?? ""} error={e.description} />
-            </Field>
             <Field
-              label="Worauf sollen Tester achten?"
-              name="testInstructions"
+              label="Notiz zum Produkt"
+              name="description"
               optional
-              hint="Wird Testern beim Bewerten angezeigt."
-              error={e.testInstructions}
+              hint="Nur für euch sichtbar. Tester sehen nie, was im Paket ist."
+              error={e.description}
               className="sm:col-span-2"
             >
-              <Textarea name="testInstructions" rows={4} defaultValue={v.testInstructions ?? ""} placeholder={"Wie einfach ist der Aufbau?\nWie gut ist die Verarbeitung?"} />
+              <Textarea name="description" rows={3} defaultValue={v.description ?? ""} error={e.description} />
             </Field>
           </div>
         </Section>

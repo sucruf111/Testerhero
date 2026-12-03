@@ -3,7 +3,7 @@ import { Plus, Shuffle } from "lucide-react";
 import { Panel, PageHeader, StatCard } from "@/components/admin/ui";
 import { LinkButton } from "@/components/ui/button";
 import { Alert } from "@/components/ui/form";
-import { Badge, Stars } from "@/components/ui/misc";
+import { Badge } from "@/components/ui/misc";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { distributeNowAction } from "@/lib/actions/admin";
 import { getAdminProducts, getDashboardStats, getRecentApplications } from "@/lib/admin-queries";
@@ -41,26 +41,18 @@ export default async function AdminDashboard({ searchParams }: PageProps<"/admin
 
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard accent label="Zu versenden" value={stats.applications.accepted} hint="ausgelost, noch nicht verschickt" href="/admin/versand" />
-        <StatCard label="Beim Tester" value={stats.applications.inTest} hint="verschickt, noch nicht bewertet" />
+        <StatCard label="Versendet" value={stats.applications.shipped} hint={`${stats.applications.shippedLast30} in den letzten 30 Tagen`} />
         <StatCard
-          label="Aktive Tester"
+          label="Tester, die Pakete bekommen"
           value={stats.testers.ready}
-          hint={`+${stats.testers.newLast30} in 30 Tagen`}
-          href="/admin/tester"
+          hint={`+${stats.testers.newLast30} neu in 30 Tagen · ${stats.testers.unsubscribed} abgemeldet`}
+          href="/admin/tester?status=ready"
         />
         <StatCard
-          label="Bewertungen"
-          value={stats.reviews.total}
-          hint={
-            stats.reviews.average ? (
-              <span className="inline-flex items-center gap-1">
-                <Stars value={stats.reviews.average} size="sm" /> {stats.reviews.average.toLocaleString("de-DE", { maximumFractionDigits: 1 })}
-              </span>
-            ) : (
-              "noch keine"
-            )
-          }
-          href="/admin/bewertungen"
+          label="Aktive Produkte"
+          value={stats.products.active}
+          hint={unfilled > 0 ? `${unfilled} ${unfilled === 1 ? "Platz" : "Plätze"} noch frei` : "alle Plätze vergeben"}
+          href="/admin/produkte"
         />
       </div>
 

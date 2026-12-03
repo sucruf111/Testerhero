@@ -15,7 +15,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/anmelden">
   return (
     <AuthShell
       title="Einloggen"
-      subtitle="Hier siehst du deine Pakete und schreibst deine Bewertungen."
+      subtitle="Hier kannst du deine Adresse ändern oder dich abmelden."
       footer={
         <>
           Noch kein Konto?{" "}

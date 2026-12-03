@@ -23,17 +23,19 @@ export const COUNTRIES: Record<string, string> = {
   CH: "Schweiz",
 };
 
-export const APPLICATION_STATUS: Record<
-  ApplicationStatus,
-  { label: string; testerLabel: string; tone: Tone }
-> = {
-  pending: { label: "Wartet", testerLabel: "Wartet", tone: "amber" },
-  accepted: { label: "Zu versenden", testerLabel: "Platz gesichert", tone: "violet" },
-  shipped: { label: "Versendet", testerLabel: "Unterwegs", tone: "sky" },
-  received: { label: "Angekommen", testerLabel: "Bitte bewerten", tone: "coral" },
-  reviewed: { label: "Bewertet", testerLabel: "Bewertet", tone: "green" },
-  rejected: { label: "Storniert", testerLabel: "Storniert", tone: "slate" },
-  withdrawn: { label: "Freigegeben", testerLabel: "Freigegeben", tone: "slate" },
+/**
+ * Ein Paket ist entweder ausgelost ("accepted"), versendet ("shipped"), von der Agentur storniert ("rejected")
+ * oder frei geworden, weil sich der Tester abgemeldet hat ("withdrawn").
+ * "pending", "received" und "reviewed" gibt es nur noch in Altdaten.
+ */
+export const APPLICATION_STATUS: Record<ApplicationStatus, { label: string; tone: Tone }> = {
+  pending: { label: "Wartet", tone: "amber" },
+  accepted: { label: "Zu versenden", tone: "violet" },
+  shipped: { label: "Versendet", tone: "green" },
+  received: { label: "Versendet", tone: "green" },
+  reviewed: { label: "Versendet", tone: "green" },
+  rejected: { label: "Storniert", tone: "slate" },
+  withdrawn: { label: "Abgemeldet", tone: "slate" },
 };
 
 /** Status, die einen vergebenen Testplatz bedeuten */

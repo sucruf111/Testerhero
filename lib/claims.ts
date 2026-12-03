@@ -1,5 +1,5 @@
 import "server-only";
-import { and, count, eq, gte, inArray, sql } from "drizzle-orm";
+import { and, eq, sql } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
 import type { Settings } from "@/lib/db/schema";
 import { sendBulkEmail } from "@/lib/email";
@@ -9,13 +9,9 @@ import { todayBerlin } from "@/lib/format";
 export const DEFAULT_SETTINGS: Omit<Settings, "id" | "updatedAt"> = {
   maxClaimsPerWindow: 3,
   claimWindowDays: 30,
+  // wird nicht mehr ausgewertet (früher: Limit für noch nicht bewertete Pakete)
   maxOpenTests: 2,
 };
-
-/** Status, bei denen jemand ein Produkt bekommen hat */
-const CLAIMED = ["accepted", "shipped", "received", "reviewed"] as const;
-/** Status, bei denen der Test noch nicht abgeschlossen ist */
-const OPEN = ["accepted", "shipped", "received"] as const;
 
 type Executor = Pick<typeof db, "select">;
 type Candidate = { id: string; email: string; first_name: string; address_key: string | null };
@@ -33,7 +29,7 @@ export async function getSettings(exec: Executor = db) {
  * - Erotikprodukte nur an Tester mit Altersbestätigung (18+) und ausdrücklicher Zustimmung
  * - niemand bekommt dasselbe Produkt zweimal (auch nicht nach Stornierung oder Absage)
  * - pro Haushalt (gleiche Adresse) höchstens einmal dasselbe Produkt
- * - höchstens `maxOpenTests` offene Tests und `maxClaimsPerWindow` Produkte in `claimWindowDays` Tagen
+ * - höchstens `maxClaimsPerWindow` Produkte in `claimWindowDays` Tagen
  *
  * Läuft unter einer Datenbank-Sperre, damit parallele Aufrufe nichts doppelt vergeben.
  */
@@ -93,8 +89,6 @@ export async function distribute(onlyProductId?: string) {
             )
           )
           and (select count(*) from testerhero.applications x where x.tester_id = t.id
-                 and x.status in ('accepted','shipped','received')) < ${settings.maxOpenTests}
-          and (select count(*) from testerhero.applications x where x.tester_id = t.id
                  and x.status in ('accepted','shipped','received','reviewed')
                  and x.decided_at >= ${since.toISOString()}) < ${settings.maxClaimsPerWindow}
         order by random()
@@ -135,24 +129,6 @@ export async function distribute(onlyProductId?: string) {
     }
   }
   return { assigned: assigned.length };
-}
-
-/** Kontingent eines Testers für die Anzeige im Konto */
-export async function getQuota(testerId: string) {
-  const settings = await getSettings();
-  const a = schema.applications;
-  const since = new Date(Date.now() - settings.claimWindowDays * 86_400_000);
-  const [[{ inWindow }], [{ open }]] = await Promise.all([
-    db
-      .select({ inWindow: count() })
-      .from(a)
-      .where(and(eq(a.testerId, testerId), inArray(a.status, [...CLAIMED]), gte(a.decidedAt, since))),
-    db
-      .select({ open: count() })
-      .from(a)
-      .where(and(eq(a.testerId, testerId), inArray(a.status, [...OPEN]))),
-  ]);
-  return { settings, inWindow, open };
 }
 
 /** Wie viele Plätze aktiver Produkte noch nicht vergeben werden konnten */

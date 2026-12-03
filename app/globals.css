@@ -107,7 +107,7 @@
 /* ───────────── Scroll-Geschichte auf der Startseite ───────────── */
 .story {
   position: relative;
-  height: 430vh;
+  height: 365vh;
 }
 .story-stage {
   position: sticky;
@@ -167,7 +167,7 @@
 }
 @media (max-width: 767px) {
   .story {
-    height: 380vh;
+    height: 320vh;
   }
 }
 

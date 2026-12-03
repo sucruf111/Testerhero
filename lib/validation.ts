@@ -78,27 +78,17 @@ export const loginSchema = z.object({
   password: z.string().min(1, "Bitte gib dein Passwort ein."),
 });
 
-export const reviewSchema = z.object({
-  applicationId: z.uuid(),
-  rating: z.coerce
-    .number()
-    .int()
-    .min(1, "Bitte wähl 1 bis 5 Sterne.")
-    .max(5, "Bitte wähl 1 bis 5 Sterne."),
-  title: trimmed(3, "Bitte schreib eine kurze Überschrift.", 120),
-  body: trimmed(80, "Bitte schreib etwas mehr, mindestens 80 Zeichen.", 5000),
-  pros: optionalText(1000),
-  cons: optionalText(1000),
-  wouldRecommend: z.enum(["yes", "no"], "Bitte sag uns, ob du das Produkt weiterempfehlen würdest."),
-});
-
 export const productSchema = z.object({
   title: trimmed(3, "Bitte gib einen Produktnamen ein.", 140),
   brand: optionalText(80),
   category: z.enum(CATEGORIES, "Bitte wähle eine Kategorie."),
-  shortDescription: trimmed(10, "Bitte gib eine Kurzbeschreibung ein (mind. 10 Zeichen).", 220),
-  description: trimmed(20, "Bitte beschreibe das Produkt (mind. 20 Zeichen).", 8000),
-  testInstructions: optionalText(4000),
+  // interne Notiz, Tester sehen sie nie
+  description: z
+    .string()
+    .trim()
+    .max(8000, "Maximal 8000 Zeichen.")
+    .optional()
+    .transform((v) => v ?? ""),
   imageUrl: z
     .string()
     .trim()

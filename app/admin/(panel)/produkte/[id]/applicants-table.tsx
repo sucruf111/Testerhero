@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { PackageCheck, Truck, X } from "lucide-react";
-import { Badge, Stars } from "@/components/ui/misc";
+import { Truck, X } from "lucide-react";
+import { Badge } from "@/components/ui/misc";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { bulkApplicationsAction, updateApplicationAction } from "@/lib/actions/admin";
 import type { getProductApplications } from "@/lib/admin-queries";
@@ -12,7 +12,7 @@ import { SelectAll } from "./select-all";
 type Apps = Awaited<ReturnType<typeof getProductApplications>>;
 
 export function ApplicantsTable({ apps }: { apps: Apps }) {
-  const selectable = apps.some((a) => a.status === "accepted" || a.status === "shipped");
+  const selectable = apps.some((a) => a.status === "accepted");
 
   return (
     <div className="overflow-hidden rounded-xl border border-line bg-white">
@@ -41,7 +41,7 @@ export function ApplicantsTable({ apps }: { apps: Apps }) {
           const name = `${t.firstName} ${t.lastName}`;
           const s = APPLICATION_STATUS[app.status];
           const inactive = t.status !== "active";
-          const canSelect = app.status === "accepted" || app.status === "shipped";
+          const canSelect = app.status === "accepted";
           return (
             <li
               key={app.id}
@@ -115,30 +115,13 @@ function RowActions({ app, disabled }: { app: Apps[number]; disabled: boolean })
         </div>
       );
     case "shipped":
-      return (
-        <div className="flex flex-wrap items-center gap-2 text-[13px] text-muted lg:justify-end">
-          <span>Versendet am {formatDate(app.shippedAt)}</span>
-          <form action={updateApplicationAction}>
-            {hidden}
-            <input type="hidden" name="status" value="received" />
-            <SubmitButton variant="ghost" size="sm">
-              <PackageCheck /> Angekommen
-            </SubmitButton>
-          </form>
-        </div>
-      );
     case "received":
-      return <p className="text-[13px] text-muted lg:text-right">Ausgepackt am {formatDate(app.receivedAt)}, Bewertung fehlt noch</p>;
     case "reviewed":
-      return (
-        <Link href="?tab=bewertungen" className="flex items-center gap-1.5 text-[13px] font-semibold hover:text-coral-600 lg:justify-end">
-          {app.review && <Stars value={app.review.rating} size="sm" />} Bewertung ansehen
-        </Link>
-      );
+      return <p className="text-[13px] text-muted lg:text-right">Versendet am {formatDate(app.shippedAt)}</p>;
     case "rejected":
       return <p className="text-[13px] text-muted lg:text-right">Von euch storniert</p>;
     case "withdrawn":
-      return <p className="text-[13px] text-muted lg:text-right">Vom Tester abgelehnt</p>;
+      return <p className="text-[13px] text-muted lg:text-right">Tester hat sich abgemeldet oder wurde gesperrt</p>;
     default:
       return null;
   }

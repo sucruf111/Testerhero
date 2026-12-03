@@ -17,14 +17,12 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
   ]);
 
   const rules = [
-    "Die Pakete werden unter allen angemeldeten Testern mit bestätigter E-Mail-Adresse ausgelost.",
+    "Die Pakete verlosen wir unter allen, die angemeldet sind und ihre E-Mail-Adresse bestätigt haben.",
     `Du bekommst höchstens ${settings.maxClaimsPerWindow} Pakete in ${settings.claimWindowDays} Tagen.`,
-    settings.maxOpenTests === 1
-      ? "Erst wenn du dein Paket bewertet hast, kannst du wieder ausgelost werden."
-      : `Du kannst höchstens ${settings.maxOpenTests} Pakete gleichzeitig offen haben. Danach erst bewerten.`,
     "Du bekommst nie zweimal dasselbe Produkt. Das gilt auch für alle, die mit dir zusammenwohnen.",
+    "Was im Paket ist, darfst du behalten. Du musst nichts zurückschicken und nichts dafür tun.",
     "Erotikprodukte bekommst du nur, wenn du sie ausdrücklich erlaubst. Mitmachen kannst du ab 18.",
-    "Was im Paket ist, darfst du behalten. Du musst nichts zurückschicken.",
+    "Du kannst dich jederzeit abmelden. Dann bekommst du keine Pakete und keine E-Mails mehr.",
   ];
 
   const faqs = [
@@ -33,35 +31,33 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
       a: "Ja, zu 100 %. Du zahlst nichts für das Produkt und nichts für den Versand. Es gibt kein Abo, und wir fragen nie nach Bank- oder Kartendaten.",
     },
     {
-      q: "Warum verschenkt ihr Produkte?",
-      a: "Wir arbeiten für Hersteller und Händler, die wissen wollen, wie ihre Produkte im Alltag ankommen. Sie stellen die Produkte zur Verfügung und bekommen dafür ehrliche Rückmeldungen von echten Nutzern.",
+      q: "Wie läuft das ab?",
+      a: "Du meldest dich kostenlos an, bestätigst deine E-Mail-Adresse und hinterlegst deine Lieferadresse. Das war es schon. Wirst du ausgelost, kommt ein Paket zu dir.",
     },
     {
-      q: "Wie läuft das ab?",
-      a: "Kostenlos anmelden, E-Mail-Adresse bestätigen und Lieferadresse hinterlegen. Wirst du ausgelost, kommt ein Paket zu dir. Du probierst das Produkt aus und schreibst uns eine kurze Bewertung.",
+      q: "Muss ich etwas dafür tun?",
+      a: "Nein. Du musst nichts bewerten, nichts ausfüllen und nichts zurückschicken. Pack das Paket aus und behalte, was drin ist.",
     },
-    { q: "Darf ich die Produkte behalten?", a: "Ja. Was in deinem Paket ist, gehört dir. Du musst nichts zurückschicken." },
+    {
+      q: "Woher kommen die Produkte?",
+      a: "Von Herstellern und Händlern, mit denen wir zusammenarbeiten. Sie stellen die Produkte zur Verfügung. Dich kostet das nichts.",
+    },
     {
       q: "Was ist in den Paketen?",
-      a: "Neue Produkte aus Haushalt, Garten, Gesundheit, Pflege, Sport und mehr. Der Wert liegt meist zwischen 5 und 50 Euro. Was du bekommst, entscheidet das Los.",
+      a: "Neue Produkte aus Haushalt, Garten, Gesundheit, Pflege, Sport und mehr. Der Wert liegt meist zwischen 5 und 50 Euro. Was du bekommst, entscheidet das Los. Vorher verraten wir es nicht.",
+    },
+    {
+      q: "Wie groß sind meine Chancen?",
+      a: `Das hängt davon ab, wie viele Produkte es gerade gibt und wie viele mitmachen. Pro Produkt gibt es nur eine begrenzte Zahl an Paketen. Mehr als ${settings.maxClaimsPerWindow} Pakete in ${settings.claimWindowDays} Tagen bekommt niemand, damit alle eine Chance haben.`,
+    },
+    {
+      q: "Woher weiß ich, dass ich ein Paket bekomme?",
+      a: "Wir schreiben dir eine E-Mail, sobald du ausgelost wurdest, und noch eine, wenn das Paket unterwegs ist.",
     },
     {
       q: "Bekomme ich auch Erotikprodukte?",
       a: "Nur wenn du das willst. Bei der Anmeldung oder später in deinem Konto kannst du ankreuzen, dass du auch Erotikprodukte wie Gleitgel oder Massageöl bekommen möchtest. Ohne diesen Haken bekommst du nie so ein Paket.",
     },
-    {
-      q: "Wie groß sind meine Chancen?",
-      a: `Das hängt davon ab, wie viele Produkte es gerade gibt und wie viele mitmachen. Pro Produkt gibt es nur eine begrenzte Zahl an Plätzen. Mehr als ${settings.maxClaimsPerWindow} Pakete in ${settings.claimWindowDays} Tagen bekommt niemand, damit alle eine Chance haben.`,
-    },
-    {
-      q: "Muss ich eine gute Bewertung schreiben?",
-      a: "Nein. Wir wollen deine ehrliche Meinung. Kritik hilft den Herstellern oft mehr als Lob, und sie hat keinen Einfluss darauf, ob du wieder ausgelost wirst.",
-    },
-    {
-      q: "Muss ich bei Amazon eine Bewertung schreiben?",
-      a: "Nein. Du schreibst deine Bewertung nur hier bei uns. Sie geht an den Hersteller und wird nicht veröffentlicht.",
-    },
-    { q: "Bis wann muss ich bewerten?", a: "Am besten innerhalb von zwei Wochen, nachdem das Paket bei dir angekommen ist." },
     {
       q: "Was macht ihr mit meiner Adresse?",
       a: "Wir nutzen sie nur, um dir Pakete zu schicken. Wir verkaufen sie nicht und geben sie nicht für Werbung weiter.",

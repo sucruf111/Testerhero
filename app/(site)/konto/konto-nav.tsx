@@ -5,8 +5,8 @@ import { usePathname } from "next/navigation";
 import { cn } from "@/lib/cn";
 
 const items = [
-  { href: "/konto", label: "Meine Pakete" },
-  { href: "/konto/profil", label: "Profil" },
+  { href: "/konto", label: "Übersicht" },
+  { href: "/konto/profil", label: "Meine Daten" },
 ];
 
 export function KontoNav() {
@@ -14,7 +14,7 @@ export function KontoNav() {
   return (
     <nav className="inline-flex self-start rounded-xl border border-line bg-cream p-1 sm:self-auto" aria-label="Kontobereich">
       {items.map((item) => {
-        const active = item.href === "/konto" ? pathname === "/konto" || pathname.startsWith("/konto/bewertung") : pathname.startsWith(item.href);
+        const active = item.href === "/konto" ? pathname === "/konto" : pathname.startsWith(item.href);
         return (
           <Link
             key={item.href}

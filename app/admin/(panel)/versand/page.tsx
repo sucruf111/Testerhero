@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Download, PackageCheck, Truck } from "lucide-react";
+import { CopyRows } from "@/components/admin/copy-rows";
 import { PageHeader, Panel } from "@/components/admin/ui";
 import { buttonClass } from "@/components/ui/button";
 import { Badge, EmptyState } from "@/components/ui/misc";
@@ -15,6 +16,9 @@ import { CopyAddress } from "./copy-address";
 
 export const metadata: Metadata = { title: "Versand" };
 
+const ADDRESS_HEADERS = ["Vorname", "Nachname", "Straße und Hausnummer", "Adresszusatz", "PLZ", "Ort", "Land"];
+const PLZ_COLUMN = 4;
+
 export default async function ShippingPage() {
   await requireAdmin();
   const [queue, shipped] = await Promise.all([getShippingQueue(), getRecentlyShipped()]);
@@ -27,16 +31,36 @@ export default async function ShippingPage() {
     groups.set(app.productId, g);
   }
 
+  type QueueItem = (typeof queue)[number];
+  const addressRow = ({ tester: t }: QueueItem) => [
+    t.firstName,
+    t.lastName,
+    t.street,
+    t.addressExtra,
+    t.postalCode,
+    t.city,
+    COUNTRIES[t.country] ?? t.country,
+  ];
+
   return (
     <div>
       <PageHeader
         title="Versand"
-        description="Diese Pakete wurden ausgelost und müssen noch verschickt werden."
+        description="Diese Pakete wurden ausgelost und müssen noch verschickt werden. Adressen lassen sich kopieren und in Excel oder Google Sheets einfügen."
         actions={
           queue.length > 0 && (
-            <a href="/admin/export/versand" className={buttonClass("primary", "sm")}>
-              <Download /> Versandliste (CSV)
-            </a>
+            <>
+              <CopyRows
+                headers={[...ADDRESS_HEADERS, "Produkt"]}
+                rows={queue.map((app) => [...addressRow(app), app.product.title])}
+                textColumns={[PLZ_COLUMN]}
+                label="Alle Adressen kopieren"
+                variant="primary"
+              />
+              <a href="/admin/export/versand" className={buttonClass("secondary", "sm")}>
+                <Download /> CSV-Datei
+              </a>
+            </>
           )
         }
       />
@@ -60,6 +84,7 @@ export default async function ShippingPage() {
                 }
                 actions={
                   <div className="flex flex-wrap items-center gap-2">
+                    <CopyRows headers={ADDRESS_HEADERS} rows={group.items.map(addressRow)} textColumns={[PLZ_COLUMN]} label="Adressen kopieren" />
                     <a href={`/admin/export/versand?produkt=${productId}`} className={buttonClass("secondary", "sm")}>
                       <Download /> CSV
                     </a>
@@ -139,10 +164,7 @@ export default async function ShippingPage() {
                   </Link>
                   <span className="text-muted"> · {app.tester.city} · {app.product.title}</span>
                 </span>
-                <span className="text-muted">
-                  {formatDate(app.shippedAt)}
-                  {app.status === "received" && <Badge tone="coral" className="ml-2">Angekommen</Badge>}
-                </span>
+                <span className="text-muted">{formatDate(app.shippedAt)}</span>
               </li>
             ))}
           </ul>

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { ExternalLink, LayoutDashboard, LogOut, Menu, Package, Settings, Star, Truck, UsersRound, X } from "lucide-react";
+import { ExternalLink, LayoutDashboard, LogOut, Menu, Package, Settings, Truck, UsersRound, X } from "lucide-react";
 import { Logo } from "@/components/logo";
 import { adminLogoutAction } from "@/lib/actions/auth";
 import { cn } from "@/lib/cn";
@@ -13,7 +13,6 @@ const items = [
   { href: "/admin/produkte", label: "Produkte", icon: Package },
   { href: "/admin/versand", label: "Versand", icon: Truck, badge: "versand" },
   { href: "/admin/tester", label: "Tester", icon: UsersRound },
-  { href: "/admin/bewertungen", label: "Bewertungen", icon: Star },
   { href: "/admin/einstellungen", label: "Einstellungen", icon: Settings },
 ] as const;
 

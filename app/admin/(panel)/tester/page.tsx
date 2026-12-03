@@ -1,27 +1,30 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Download, Search, UsersRound } from "lucide-react";
+import { ChevronRight, Download, Search, UsersRound } from "lucide-react";
+import { CopyRows } from "@/components/admin/copy-rows";
 import { PageHeader, Tabs, td, th } from "@/components/admin/ui";
 import { buttonClass } from "@/components/ui/button";
 import { Alert, Input } from "@/components/ui/form";
-import { Avatar, Badge, EmptyState } from "@/components/ui/misc";
+import { Badge, EmptyState } from "@/components/ui/misc";
 import { getTesters, type TesterFilter } from "@/lib/admin-queries";
 import { requireAdmin } from "@/lib/auth/session";
-import { TESTER_STATUS } from "@/lib/constants";
-import { formatDate } from "@/lib/format";
+import { COUNTRIES, TESTER_STATUS } from "@/lib/constants";
 
 export const metadata: Metadata = { title: "Tester" };
 
-const STATUS_VALUES = ["active", "unverified", "unsubscribed", "blocked"] as const;
+const STATUS_VALUES = ["ready", "unverified", "unsubscribed", "blocked"] as const;
+
+/** Spalten, die „Name + Adresse kopieren“ in die Zwischenablage legt */
+const COPY_HEADERS = ["Vorname", "Nachname", "Straße und Hausnummer", "Adresszusatz", "PLZ", "Ort", "Land"];
+const PLZ_COLUMN = 4;
 
 export default async function AdminTestersPage({ searchParams }: PageProps<"/admin/tester">) {
   await requireAdmin();
   const sp = await searchParams;
   const q = typeof sp.q === "string" ? sp.q.trim().slice(0, 100) : "";
   const status = STATUS_VALUES.find((s) => s === sp.status);
-  const page = Number(sp.seite) || 1;
-  const filter: TesterFilter = { q: q || undefined, status, page };
-  const result = await getTesters(filter);
+  const filter: TesterFilter = { q: q || undefined, status };
+  const testers = await getTesters(filter);
 
   const qs = (overrides: Record<string, string | undefined>) => {
     const params = new URLSearchParams();
@@ -34,15 +37,21 @@ export default async function AdminTestersPage({ searchParams }: PageProps<"/adm
   if (q) exportParams.set("q", q);
   if (status) exportParams.set("status", status);
 
+  const country = (code: string) => COUNTRIES[code] ?? code;
+  const copyRows = testers.map((t) => [t.firstName, t.lastName, t.street, t.addressExtra, t.postalCode, t.city, country(t.country)]);
+
   return (
     <div>
       <PageHeader
         title="Tester"
-        description={`${result.total} ${result.total === 1 ? "Person" : "Personen"}`}
+        description={`${testers.length} ${testers.length === 1 ? "Person" : "Personen"} in dieser Liste`}
         actions={
-          <a href={`/admin/export/tester?${exportParams}`} className={buttonClass("secondary", "sm")}>
-            <Download /> CSV exportieren
-          </a>
+          <>
+            <CopyRows headers={COPY_HEADERS} rows={copyRows} textColumns={[PLZ_COLUMN]} label="Name + Adresse kopieren" variant="primary" />
+            <a href={`/admin/export/tester?${exportParams}`} className={buttonClass("secondary", "sm")}>
+              <Download /> CSV-Datei
+            </a>
+          </>
         }
       />
       {sp.geloescht && <Alert tone="success" className="mb-4">Der Tester ist gelöscht.</Alert>}
@@ -51,7 +60,7 @@ export default async function AdminTestersPage({ searchParams }: PageProps<"/adm
         <Tabs
           items={[
             { href: qs({ status: undefined }), label: "Alle", active: !status },
-            { href: qs({ status: "active" }), label: "Aktiv", active: status === "active" },
+            { href: qs({ status: "ready" }), label: "Bekommen Pakete", active: status === "ready" },
             { href: qs({ status: "unverified" }), label: "Unbestätigt", active: status === "unverified" },
             { href: qs({ status: "unsubscribed" }), label: "Abgemeldet", active: status === "unsubscribed" },
             { href: qs({ status: "blocked" }), label: "Gesperrt", active: status === "blocked" },
@@ -69,50 +78,63 @@ export default async function AdminTestersPage({ searchParams }: PageProps<"/adm
         </form>
       </div>
 
-      <div className="mt-4">
-        {result.rows.length === 0 ? (
+      <p className="mt-3 text-[13px] text-muted">
+        Für Excel oder Google Sheets: auf „Name + Adresse kopieren“ klicken und in der Tabelle einfügen (Strg+V). Jede Angabe landet in einer
+        eigenen Spalte. Kopiert wird immer die Liste, die du gerade siehst.
+      </p>
+
+      <div className="mt-3">
+        {testers.length === 0 ? (
           <EmptyState icon={<UsersRound />} title="Keine Tester gefunden">
             {q || status ? "Versuch es mit einer anderen Suche." : "Sobald sich jemand anmeldet, steht er hier."}
           </EmptyState>
         ) : (
           <div className="overflow-x-auto rounded-xl border border-line bg-white">
-            <table className="w-full min-w-[44rem]">
+            <table className="w-full min-w-[68rem]">
               <thead className="border-b border-line bg-cream/60">
                 <tr>
-                  <th className={th}>Name</th>
+                  <th className={th}>Vorname</th>
+                  <th className={th}>Nachname</th>
+                  <th className={th}>Straße und Hausnummer</th>
+                  <th className={th}>Adresszusatz</th>
+                  <th className={th}>PLZ</th>
                   <th className={th}>Ort</th>
-                  <th className={th}>Pakete / Bewertet</th>
-                  <th className={th}>Registriert</th>
+                  <th className={th}>Land</th>
+                  <th className={th}>E-Mail</th>
+                  <th className={th}>Pakete</th>
                   <th className={th}>Status</th>
+                  <th className={th}>
+                    <span className="sr-only">Details</span>
+                  </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-line">
-                {result.rows.map((t) => {
-                  const name = `${t.firstName} ${t.lastName}`;
+                {testers.map((t) => {
                   const st = TESTER_STATUS[t.status];
+                  const unverified = !t.emailVerifiedAt && t.status === "active";
                   return (
                     <tr key={t.id} className="transition hover:bg-cream/60">
+                      <td className={`${td} font-semibold whitespace-nowrap`}>{t.firstName}</td>
+                      <td className={`${td} font-semibold whitespace-nowrap`}>{t.lastName}</td>
+                      <td className={`${td} whitespace-nowrap`}>{t.street}</td>
+                      <td className={`${td} whitespace-nowrap text-ink-soft`}>{t.addressExtra}</td>
+                      <td className={`${td} tabular-nums`}>{t.postalCode}</td>
+                      <td className={`${td} whitespace-nowrap`}>{t.city}</td>
+                      <td className={`${td} whitespace-nowrap`}>{country(t.country)}</td>
+                      <td className={`${td} text-ink-soft`}>{t.email}</td>
+                      <td className={`${td} tabular-nums`}>{t.packages}</td>
                       <td className={td}>
-                        <Link href={`/admin/tester/${t.id}`} className="flex items-center gap-3">
-                          <Avatar name={name} className="size-7 text-[10px]" />
-                          <span className="min-w-0">
-                            <span className="block font-semibold hover:text-coral-600">{name}</span>
-                            <span className="block truncate text-xs text-muted">{t.email}</span>
-                          </span>
+                        <Badge tone={unverified ? "amber" : st.tone}>{unverified ? "Unbestätigt" : st.label}</Badge>
+                      </td>
+                      <td className={td}>
+                        <Link
+                          href={`/admin/tester/${t.id}`}
+                          className="grid size-7 place-items-center rounded-lg text-muted hover:bg-sand hover:text-ink"
+                          aria-label={`${t.firstName} ${t.lastName} öffnen`}
+                          title="Öffnen"
+                        >
+                          <ChevronRight className="size-4" />
                         </Link>
-                      </td>
-                      <td className={`${td} whitespace-nowrap`}>
-                        {t.postalCode} {t.city}
-                      </td>
-                      <td className={`${td} tabular-nums`}>
-                        {t.applications} / {t.reviews}
-                      </td>
-                      <td className={`${td} text-muted`}>{formatDate(t.createdAt)}</td>
-                      <td className={td}>
-                        <div className="flex flex-wrap gap-1">
-                          <Badge tone={st.tone}>{st.label}</Badge>
-                          {!t.emailVerifiedAt && t.status === "active" && <Badge tone="amber" dot={false}>unbestätigt</Badge>}
-                        </div>
                       </td>
                     </tr>
                   );
@@ -120,26 +142,6 @@ export default async function AdminTestersPage({ searchParams }: PageProps<"/adm
               </tbody>
             </table>
           </div>
-        )}
-
-        {result.pages > 1 && (
-          <nav className="mt-4 flex items-center justify-between text-sm" aria-label="Seiten">
-            <span className="text-muted">
-              Seite {result.page} von {result.pages}
-            </span>
-            <div className="flex gap-2">
-              {result.page > 1 && (
-                <Link href={qs({ seite: String(result.page - 1) })} className={buttonClass("secondary", "sm")}>
-                  ← Zurück
-                </Link>
-              )}
-              {result.page < result.pages && (
-                <Link href={qs({ seite: String(result.page + 1) })} className={buttonClass("secondary", "sm")}>
-                  Weiter →
-                </Link>
-              )}
-            </div>
-          </nav>
         )}
       </div>
     </div>

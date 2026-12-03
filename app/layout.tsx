@@ -5,11 +5,11 @@ import type { Metadata, Viewport } from "next";
 
 export const metadata: Metadata = {
   title: {
-    default: "TesterHero – Produkte kostenlos testen und behalten",
+    default: "TesterHero – Überraschungspakete, 100 % kostenlos",
     template: "%s · TesterHero",
   },
   description:
-    "Sichere dir neue Produkte kostenlos, teste sie zu Hause und sag uns, wie du sie findest. Das Produkt darfst du behalten.",
+    "Kostenlos anmelden, Adresse hinterlegen und mit etwas Glück ein Überraschungspaket bekommen. Was drin ist, darfst du behalten.",
   applicationName: "TesterHero",
   openGraph: {
     type: "website",

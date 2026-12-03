@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Ban, Mail, Phone, Trash2, UserCheck } from "lucide-react";
 import { PageHeader, Panel, td, th } from "@/components/admin/ui";
 import { Textarea } from "@/components/ui/form";
-import { Avatar, Badge, Stars } from "@/components/ui/misc";
+import { Avatar, Badge } from "@/components/ui/misc";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { deleteTesterAction, setTesterStatusAction, updateTesterNoteAction } from "@/lib/actions/admin";
 import { getTesterDetail } from "@/lib/admin-queries";
@@ -31,7 +31,6 @@ export default async function AdminTesterPage({ params }: PageProps<"/admin/test
     `${tester.postalCode} ${tester.city}`,
     COUNTRIES[tester.country] ?? tester.country,
   ].filter(Boolean) as string[];
-  const reviews = tester.applications.filter((a) => a.review).map((a) => ({ ...a.review!, productTitle: a.product.title }));
 
   return (
     <div>
@@ -159,24 +158,6 @@ export default async function AdminTesterPage({ params }: PageProps<"/admin/test
               </div>
             )}
           </Panel>
-
-          {reviews.length > 0 && (
-            <Panel title={`Bewertungen (${reviews.length})`}>
-              <div className="space-y-4">
-                {reviews.map((r) => (
-                  <div key={r.id} className="border-b border-line pb-4 last:border-0 last:pb-0">
-                    <div className="flex flex-wrap items-center gap-3">
-                      <Stars value={r.rating} size="sm" />
-                      <span className="text-xs font-semibold tracking-wide text-coral-600 uppercase">{r.productTitle}</span>
-                      <span className="text-xs text-muted">{formatDate(r.createdAt)}</span>
-                    </div>
-                    <p className="mt-1.5 font-semibold">„{r.title}“</p>
-                    <p className="mt-1 text-sm leading-relaxed whitespace-pre-line text-ink-soft">{r.body}</p>
-                  </div>
-                ))}
-              </div>
-            </Panel>
-          )}
         </div>
       </div>
     </div>

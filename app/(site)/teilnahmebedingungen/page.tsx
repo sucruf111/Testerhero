@@ -25,7 +25,6 @@ export default async function TeilnahmebedingungenPage() {
           <li>
             Pro Person gibt es höchstens {settings.maxClaimsPerWindow} Pakete in {settings.claimWindowDays} Tagen.
           </li>
-          <li>Wer {settings.maxOpenTests === 1 ? "ein Paket" : `${settings.maxOpenTests} Pakete`} noch nicht bewertet hat, wird erst danach wieder ausgelost.</li>
           <li>Niemand bekommt dasselbe Produkt zweimal. Das gilt auch für Personen mit derselben Adresse.</li>
           <li>
             Erotikprodukte bekommt nur, wer bestätigt hat, mindestens 18 Jahre alt zu sein, und sie in seinem Konto ausdrücklich erlaubt
@@ -34,23 +33,22 @@ export default async function TeilnahmebedingungenPage() {
         </ul>
       </section>
       <section>
-        <h2>3. Das Produkt</h2>
-        <p>Das Produkt im Paket darfst du nach dem Test behalten. Der Versand ist für dich kostenlos.</p>
-      </section>
-      <section>
-        <h2>4. Deine Bewertung</h2>
+        <h2>3. Das Paket</h2>
         <p>
-          Wenn du ein Paket bekommst, testest du das Produkt und schreibst innerhalb von etwa zwei Wochen nach Erhalt eine ehrliche Bewertung
-          hier auf der Seite. Die Bewertung wird nicht veröffentlicht. Sie geht nur an den Hersteller.
+          Was im Paket ist, erfährst du erst beim Auspacken. Das Produkt darfst du behalten. Produkt und Versand sind für dich kostenlos. Du
+          musst nichts zurückschicken und nichts bewerten.
         </p>
       </section>
       <section>
-        <h2>5. Abmelden</h2>
-        <p>Du kannst dich jederzeit über den Link in unseren E-Mails oder in deinem Konto abmelden und dein Konto löschen.</p>
+        <h2>4. Abmelden</h2>
+        <p>
+          Du kannst dich jederzeit über den Link in unseren E-Mails oder in deinem Konto abmelden. Dann bekommst du keine Pakete und keine
+          E-Mails mehr. Dein Konto kannst du dort auch ganz löschen.
+        </p>
       </section>
       <section>
-        <h2>6. Sperrung</h2>
-        <p>Wer falsche Angaben macht, mehrere Konten anlegt oder wiederholt nicht bewertet, kann gesperrt werden.</p>
+        <h2>5. Sperrung</h2>
+        <p>Wer falsche Angaben macht oder mehrere Konten anlegt, kann gesperrt werden.</p>
       </section>
     </LegalPage>
   );

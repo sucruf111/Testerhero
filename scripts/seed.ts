@@ -1,5 +1,5 @@
 /**
- * Legt Demo-Daten an (Produkte, Tester, Pakete, Bewertungen).
+ * Legt Demo-Daten an (Produkte, Tester, Pakete).
  * Nur für lokale Entwicklung / Vorschau-Umgebungen gedacht:  npm run db:seed
  * Alle Demo-Tester haben das Passwort "tester123".
  */
@@ -134,38 +134,12 @@ async function main() {
       { productId: milk.id, testerId: T[3].id, status: "accepted", decidedAt: daysAgo(1) },
       { productId: headphones.id, testerId: T[1].id, status: "accepted", decidedAt: daysAgo(2) },
       { productId: headphones.id, testerId: T[5].id, status: "shipped", decidedAt: daysAgo(6), shippedAt: daysAgo(3) },
-      { productId: serum.id, testerId: T[2].id, status: "received", decidedAt: daysAgo(8), shippedAt: daysAgo(6), receivedAt: daysAgo(4) },
-      { productId: yoga.id, testerId: T[4].id, status: "reviewed", decidedAt: daysAgo(30), shippedAt: daysAgo(27), receivedAt: daysAgo(25) },
-      { productId: yoga.id, testerId: T[1].id, status: "reviewed", decidedAt: daysAgo(30), shippedAt: daysAgo(27), receivedAt: daysAgo(24) },
-      { productId: yoga.id, testerId: T[3].id, status: "received", decidedAt: daysAgo(30), shippedAt: daysAgo(27), receivedAt: daysAgo(23) },
+      { productId: serum.id, testerId: T[2].id, status: "shipped", decidedAt: daysAgo(8), shippedAt: daysAgo(6) },
+      { productId: yoga.id, testerId: T[4].id, status: "shipped", decidedAt: daysAgo(30), shippedAt: daysAgo(27) },
+      { productId: yoga.id, testerId: T[1].id, status: "shipped", decidedAt: daysAgo(30), shippedAt: daysAgo(27) },
+      { productId: yoga.id, testerId: T[3].id, status: "shipped", decidedAt: daysAgo(30), shippedAt: daysAgo(27) },
     ])
     .returning();
-
-  const reviewed = apps.filter((a) => a.status === "reviewed");
-  await db.insert(schema.reviews).values([
-    {
-      applicationId: reviewed[0].id,
-      productId: yoga.id,
-      testerId: reviewed[0].testerId,
-      rating: 5,
-      title: "Endlich rutscht nichts mehr!",
-      body: "Ich mache dreimal pro Woche Yoga und hatte bisher immer Probleme mit rutschigen Matten. Die Grip+ hält auch bei Hot Yoga bombenfest. Die Ausrichtungslinien sind super hilfreich für Anfänger.",
-      pros: "Grip, Dicke, Ausrichtungslinien",
-      cons: "Riecht die ersten Tage etwas nach Gummi",
-      wouldRecommend: true,
-    },
-    {
-      applicationId: reviewed[1].id,
-      productId: yoga.id,
-      testerId: reviewed[1].testerId,
-      rating: 4,
-      title: "Sehr gute Matte, etwas schwer",
-      body: "Die Qualität ist wirklich top und die Matte liegt flach auf dem Boden. Für unterwegs ist sie mir mit knapp 2,5 kg allerdings etwas zu schwer. Zuhause aber eine klare Empfehlung.",
-      pros: "Verarbeitung, Dämpfung",
-      cons: "Gewicht",
-      wouldRecommend: true,
-    },
-  ]);
 
   // Adress-Schlüssel wie in der App berechnen
   await client`update testerhero.testers set address_key = country || '|' || trim(postal_code) || '|' || regexp_replace(regexp_replace(lower(street), 'stra(ss|ß)e', 'str', 'g'), '[^a-z0-9äöüß]', '', 'g')`;

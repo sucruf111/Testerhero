@@ -38,7 +38,7 @@ export async function SiteHeader() {
           {tester ? (
             <>
               <LinkButton href="/konto" variant="secondary" size="sm">
-                <UserRound /> Meine Pakete
+                <UserRound /> Mein Konto
               </LinkButton>
               <form action={logoutAction}>
                 <button

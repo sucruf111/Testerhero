@@ -78,7 +78,7 @@ export async function saveProductAction(_prev: FormState, formData: FormData): P
   } else {
     const [created] = await db
       .insert(schema.products)
-      .values({ ...record, slug: await uniqueSlug(data.title) })
+      .values({ ...record, shortDescription: "", slug: await uniqueSlug(data.title) })
       .returning({ id: schema.products.id });
     productId = created.id;
   }
@@ -144,7 +144,7 @@ async function notify(app: AppWithRelations, status: ApplicationStatus) {
   if (status === "shipped") await sendEmail(tester, shippedTemplate(tester));
 }
 
-const statusSchema = z.enum(["accepted", "rejected", "shipped", "received"]);
+const statusSchema = z.enum(["accepted", "rejected", "shipped"]);
 
 async function applyStatus(
   ids: string[],
@@ -163,7 +163,6 @@ async function applyStatus(
     if (status === "shipped") {
       patch.shippedAt = app.shippedAt ?? now;
     }
-    if (status === "received") patch.receivedAt = now;
 
     const wasStatus = app.status;
     await db.update(schema.applications).set(patch).where(eq(schema.applications.id, app.id));
@@ -236,7 +235,6 @@ export async function deleteTesterAction(formData: FormData) {
 const settingsSchema = z.object({
   maxClaimsPerWindow: z.coerce.number().int().min(1, "Mindestens 1.").max(100, "Höchstens 100."),
   claimWindowDays: z.coerce.number().int().min(1, "Mindestens 1 Tag.").max(365, "Höchstens 365 Tage."),
-  maxOpenTests: z.coerce.number().int().min(1, "Mindestens 1.").max(50, "Höchstens 50."),
 });
 
 export async function saveSettingsAction(_prev: FormState, formData: FormData): Promise<FormState> {

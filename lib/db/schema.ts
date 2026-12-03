@@ -27,9 +27,9 @@ export const productStatus = dbSchema.enum("product_status", ["draft", "active",
 
 /**
  * Ablauf eines Pakets (Überraschungsbox):
- * accepted (ausgelost) → shipped (versendet) → received (ausgepackt) → reviewed (bewertet)
- * Abzweigungen: rejected (von der Agentur storniert) · withdrawn (vom Tester abgelehnt oder abgemeldet)
- * pending wird aktuell nicht mehr verwendet.
+ * accepted (ausgelost) → shipped (versendet)
+ * Abzweigungen: rejected (von der Agentur storniert) · withdrawn (Tester abgemeldet oder gesperrt)
+ * pending, received und reviewed werden nicht mehr vergeben. Sie bleiben im Enum, damit Altdaten gültig bleiben.
  */
 export const applicationStatus = dbSchema.enum("application_status", [
   "pending",
@@ -165,7 +165,9 @@ export const applications = dbSchema.table(
   ],
 );
 
-/* ───────────── Bewertungen ───────────── */
+/* ───────────── Bewertungen (nicht mehr verwendet) ─────────────
+ * Tester bewerten nichts mehr. Die Tabelle bleibt bestehen, damit keine Daten verloren gehen.
+ */
 
 export const reviews = dbSchema.table(
   "reviews",

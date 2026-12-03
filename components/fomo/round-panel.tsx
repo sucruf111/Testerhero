@@ -60,7 +60,7 @@ export function RoundPanel({ stats, maxClaims, windowDays, loggedIn }: Props) {
           </ul>
         </div>
         <Link href={loggedIn ? "/konto" : "/registrieren"} className={buttonClass("primary", "lg", "shadow-glow")}>
-          {loggedIn ? "Zu meinen Paketen" : "100 % kostenlos mitmachen"} <ArrowRight />
+          {loggedIn ? "Zu meinem Konto" : "100 % kostenlos mitmachen"} <ArrowRight />
         </Link>
       </div>
     </section>

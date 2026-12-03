@@ -16,7 +16,7 @@ export default function DatenschutzPage() {
         <ul>
           <li>Name, E-Mail-Adresse und Lieferadresse</li>
           <li>Telefonnummer und Geburtsjahr, wenn du sie angibst</li>
-          <li>deine Pakete, den Versandstatus und deine Bewertungen</li>
+          <li>welche Pakete du bekommen hast und wann wir sie verschickt haben</li>
           <li>ein Cookie, damit du eingeloggt bleibst</li>
         </ul>
       </section>
@@ -25,7 +25,6 @@ export default function DatenschutzPage() {
         <ul>
           <li>Um Pakete auszulosen und an deine Adresse zu schicken (Art. 6 Abs. 1 lit. b DSGVO)</li>
           <li>Um dir E-Mails zu deinen Paketen zu schicken (Art. 6 Abs. 1 lit. b DSGVO)</li>
-          <li>Um deine Bewertung an den Hersteller weiterzugeben (Art. 6 Abs. 1 lit. b DSGVO)</li>
         </ul>
       </section>
       <section>

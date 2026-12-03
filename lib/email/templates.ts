@@ -35,8 +35,8 @@ export function assignedTemplate(tester: Named): EmailContent {
     preheader: "Du wurdest ausgelost. Was drin ist, siehst du beim Auspacken.",
     heading: `Hallo ${tester.firstName},`,
     paragraphs: [
-      "gute Nachricht: Du wurdest für ein Testprodukt ausgelost. Was es ist, verraten wir noch nicht.",
-      "Wir packen dein Paket in den nächsten Tagen und sagen dir Bescheid, sobald es unterwegs ist. Bitte prüf kurz in deinem Konto, ob deine Adresse stimmt.",
+      "gute Nachricht: Du wurdest ausgelost und bekommst ein Überraschungspaket von uns. Was drin ist, verraten wir nicht.",
+      "Wir schicken es in den nächsten Tagen los. Es kostet dich nichts, und du darfst alles behalten. Bitte prüf kurz, ob deine Adresse noch stimmt.",
     ],
     cta: { label: "Adresse prüfen", url: `${getBaseUrl()}/konto/profil` },
   };
@@ -61,8 +61,7 @@ export function shippedTemplate(tester: Named): EmailContent {
     heading: `Hallo ${tester.firstName},`,
     paragraphs: [
       "dein Überraschungspaket ist unterwegs zu dir und sollte in den nächsten Tagen ankommen.",
-      "Wenn es da ist, sag uns bitte in deinem Konto Bescheid. Dann siehst du dort auch, was drin ist, und kannst nach dem Testen deine Bewertung schreiben.",
+      "Du musst nichts weiter tun. Pack es aus und behalte, was drin ist. Viel Freude damit!",
     ],
-    cta: { label: "Zu meinen Paketen", url: `${getBaseUrl()}/konto` },
   };
 }

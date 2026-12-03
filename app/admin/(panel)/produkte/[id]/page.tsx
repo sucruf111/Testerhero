@@ -1,26 +1,25 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Download, Shuffle, Star, Trash2, UsersRound } from "lucide-react";
+import { Download, Shuffle, Trash2, UsersRound } from "lucide-react";
 import { PageHeader, Panel, StatCard, Tabs } from "@/components/admin/ui";
 import { ProductImage } from "@/components/product-image";
 import { buttonClass } from "@/components/ui/button";
 import { Alert } from "@/components/ui/form";
-import { Badge, EmptyState, Stars } from "@/components/ui/misc";
+import { Badge, EmptyState } from "@/components/ui/misc";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { deleteProductAction, distributeNowAction, setProductStatusAction } from "@/lib/actions/admin";
-import { getAdminProduct, getProductApplications, getProductStatusCounts, getReviews } from "@/lib/admin-queries";
+import { getAdminProduct, getProductApplications, getProductStatusCounts } from "@/lib/admin-queries";
 import { requireAdmin } from "@/lib/auth/session";
 import { isBlobConfigured } from "@/lib/config";
 import { APPLICATION_STATUS, PRODUCT_STATUS } from "@/lib/constants";
 import type { ApplicationStatus } from "@/lib/db/schema";
 import { formatDate, formatEuro } from "@/lib/format";
-import { ReviewCard } from "../../bewertungen/review-card";
 import { ProductForm } from "../product-form";
 import { ApplicantsTable } from "./applicants-table";
 
 export const metadata: Metadata = { title: "Produkt" };
 
-const STATUS_FILTERS: ApplicationStatus[] = ["accepted", "shipped", "received", "reviewed", "rejected", "withdrawn"];
+const STATUS_FILTERS: ApplicationStatus[] = ["accepted", "shipped", "rejected", "withdrawn"];
 
 export default async function AdminProductPage({ params, searchParams }: PageProps<"/admin/produkte/[id]">) {
   await requireAdmin();
@@ -31,7 +30,7 @@ export default async function AdminProductPage({ params, searchParams }: PagePro
   const product = await getAdminProduct(id);
   if (!product) notFound();
 
-  const tab = sp.tab === "bewertungen" || sp.tab === "bearbeiten" ? sp.tab : "tester";
+  const tab = sp.tab === "bearbeiten" ? sp.tab : "tester";
   const statusFilter = STATUS_FILTERS.includes(sp.status as ApplicationStatus) ? (sp.status as ApplicationStatus) : undefined;
   const s = PRODUCT_STATUS[product.status];
   const base = `/admin/produkte/${id}`;
@@ -77,15 +76,10 @@ export default async function AdminProductPage({ params, searchParams }: PagePro
         </Alert>
       )}
 
-      <div className="mb-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="mb-4 grid gap-3 sm:grid-cols-3">
         <StatCard label="Verteilt" value={`${product.takenSlots} / ${product.slots}`} hint={free > 0 ? `${free} noch frei` : "alle verteilt"} />
         <StatCard label="Zu versenden" value={product.toShipCount} accent={product.toShipCount > 0} href={product.toShipCount ? "/admin/versand" : undefined} />
-        <StatCard label="Beim Tester" value={product.takenSlots - product.toShipCount - product.reviewCount} />
-        <StatCard
-          label="Bewertungen"
-          value={product.reviewCount}
-          hint={product.avgRating ? `Durchschnitt ${product.avgRating.toLocaleString("de-DE", { maximumFractionDigits: 1 })} Sterne` : undefined}
-        />
+        <StatCard label="Versendet" value={product.shippedCount} />
       </div>
 
       {product.status === "active" && free > 0 && (
@@ -106,14 +100,12 @@ export default async function AdminProductPage({ params, searchParams }: PagePro
       <Tabs
         items={[
           { href: base, label: "Tester", count: product.applicantCount, active: tab === "tester" },
-          { href: `${base}?tab=bewertungen`, label: "Bewertungen", count: product.reviewCount, active: tab === "bewertungen" },
           { href: `${base}?tab=bearbeiten`, label: "Bearbeiten", active: tab === "bearbeiten" },
         ]}
       />
 
       <div className="mt-4">
         {tab === "tester" && <TestersTab productId={id} base={base} statusFilter={statusFilter} productStatus={product.status} />}
-        {tab === "bewertungen" && <ReviewsTab productId={id} />}
         {tab === "bearbeiten" && (
           <div className="space-y-5">
             <ProductForm
@@ -218,41 +210,5 @@ function FilterLink({ href, active, children }: { href: string; active: boolean;
     >
       {children}
     </a>
-  );
-}
-
-async function ReviewsTab({ productId }: { productId: string }) {
-  const reviews = await getReviews(productId);
-  if (reviews.length === 0) {
-    return (
-      <EmptyState icon={<Star />} title="Noch keine Bewertungen">
-        Sobald Tester ihr Paket bewertet haben, steht es hier.
-      </EmptyState>
-    );
-  }
-  const avg = reviews.reduce((s, r) => s + r.rating, 0) / reviews.length;
-  const recommend = reviews.filter((r) => r.wouldRecommend).length;
-  return (
-    <div className="space-y-4">
-      <div className="flex flex-col gap-3 rounded-xl border border-line bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-3">
-          <span className="font-display text-3xl font-bold">{avg.toLocaleString("de-DE", { maximumFractionDigits: 1 })}</span>
-          <div>
-            <Stars value={avg} />
-            <p className="text-sm text-muted">
-              {reviews.length} Bewertungen · {Math.round((recommend / reviews.length) * 100)} % würden es weiterempfehlen
-            </p>
-          </div>
-        </div>
-        <a href={`/admin/export/bewertungen?produkt=${productId}`} className={buttonClass("secondary", "sm")}>
-          <Download /> CSV
-        </a>
-      </div>
-      <div className="grid gap-3 lg:grid-cols-2">
-        {reviews.map((r) => (
-          <ReviewCard key={r.id} review={r} showProduct={false} />
-        ))}
-      </div>
-    </div>
   );
 }

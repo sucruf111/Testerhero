@@ -12,31 +12,29 @@ import { pickRandomProducts, type ExampleProduct } from "./products";
 const STEPS = [
   {
     title: "Kostenlos anmelden",
-    text: "Konto anlegen und E-Mail-Adresse bestätigen. Ab dann bist du bei jeder Auslosung automatisch dabei.",
+    text: "Leg ein Konto an und bestätige deine E-Mail-Adresse. Das kostet nichts, und du brauchst keine Bankdaten.",
   },
   {
     title: "Adresse hinterlegen",
-    text: "Sag uns, wohin dein Paket soll. Der Versand ist kostenlos, und die Adresse nutzen wir nur dafür.",
+    text: "Sag uns, wohin dein Paket soll. Der Versand ist kostenlos. Die Adresse nutzen wir nur dafür.",
   },
   {
-    title: "Auf dein Paket warten",
-    text: "Wirst du ausgelost, kommt ein Überraschungspaket zu dir. Was drin ist, siehst du erst beim Auspacken.",
-  },
-  {
-    title: "Kurz bewerten",
-    text: "Probier das Produkt aus und schreib uns in ein paar Sätzen, wie du es findest. Ehrlich, auch Kritik hilft. Behalten darfst du es so oder so.",
+    title: "Paket bekommen und behalten",
+    text: "Wir verlosen Überraschungspakete. Wirst du ausgelost, kommt eins zu dir. Was drin ist, siehst du beim Auspacken. Alles gehört dir.",
   },
 ];
 
 const TRUST = ["Kein Abo", "Keine Zahlungsdaten", "Versand kostenlos", "Jederzeit abmelden"];
 
-/** Sichtbarkeitsfenster der vier Schritte auf der Scroll-Strecke */
+/** Sichtbarkeitsfenster der drei Schritte auf der Zeitachse der 3D-Szene */
 const WINDOWS: [number, number][] = [
   [0.13, 0.38],
   [0.38, 0.58],
-  [0.58, 0.82],
-  [0.82, 1.2],
+  [0.58, 1.2],
 ];
+
+/** Die Scroll-Strecke endet hier auf der Zeitachse: Produkt ausgepackt, Lichtkegel noch an */
+const TIMELINE_END = 0.84;
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 const seg = (p: number, a: number, b: number) => clamp01((p - a) / (b - a));
@@ -88,7 +86,7 @@ export function Story({ loggedIn, freeSlots }: { loggedIn: boolean; freeSlots: n
     const progressFromScroll = () => {
       const rect = section.getBoundingClientRect();
       const total = rect.height - window.innerHeight;
-      return total > 0 ? clamp01(-rect.top / total) : 0;
+      return total > 0 ? clamp01(-rect.top / total) * TIMELINE_END : 0;
     };
 
     const setLabel = (index: number) => {
@@ -108,8 +106,7 @@ export function Story({ loggedIn, freeSlots }: { loggedIn: boolean; freeSlots: n
         hero.style.pointerEvents = out > 0.5 ? "none" : "auto";
       }
       if (hintRef.current) hintRef.current.style.opacity = String(1 - seg(p, 0, 0.04));
-      // auf dem Handy liegen die Sterne oben rechts: dort steht dann das Preisschild mit „Beispielprodukt“
-      if (noteRef.current) noteRef.current.style.opacity = String(seg(p, 0.13, 0.17) * (mobile ? 1 - seg(p, 0.82, 0.85) : 1));
+      if (noteRef.current) noteRef.current.style.opacity = String(seg(p, 0.13, 0.17));
 
       let activeStep = -1;
       WINDOWS.forEach(([a, b], i) => {
@@ -217,7 +214,7 @@ export function Story({ loggedIn, freeSlots }: { loggedIn: boolean; freeSlots: n
   }, []);
 
   const ctaHref = loggedIn ? "/konto" : "/registrieren";
-  const ctaLabel = loggedIn ? "Zu meinen Paketen" : "100 % kostenlos mitmachen";
+  const ctaLabel = loggedIn ? "Zu meinem Konto" : "100 % kostenlos mitmachen";
 
   return (
     <section ref={sectionRef} id="so-gehts" className="story" aria-label="So funktioniert TesterHero">
@@ -239,8 +236,8 @@ export function Story({ loggedIn, freeSlots }: { loggedIn: boolean; freeSlots: n
                 Produkte testen. <span className="block text-coral-500">100 % kostenlos.</span>
               </h1>
               <p className="mt-3 max-w-lg text-[16px] leading-relaxed text-ink-soft sm:mt-4 sm:text-[17px]">
-                Hersteller wollen ehrliche Meinungen zu ihren Produkten. Darum verlosen wir sie an Tester wie dich:
-                auspacken, ausprobieren, kurz bewerten und behalten.
+                Melde dich an und hinterlege deine Adresse. Mit etwas Glück schicken wir dir ein Überraschungspaket. Was
+                drin ist, darfst du behalten.
               </p>
               <div className="mt-5 flex flex-wrap gap-2.5 md:mt-6">
                 <Link href={ctaHref} className={buttonClass("primary", "lg", "shadow-glow")}>

@@ -4,7 +4,6 @@ import { useActionState, useState } from "react";
 import {
   changePasswordAction,
   deleteAccountAction,
-  unsubscribeAction,
   updateAdultPreferenceAction,
   updateProfileAction,
 } from "@/lib/actions/tester";
@@ -78,28 +77,6 @@ export function PasswordForm() {
         Passwort ändern
       </SubmitButton>
     </form>
-  );
-}
-
-export function UnsubscribeBox() {
-  const [state, action] = useActionState<FormState, FormData>(unsubscribeAction, {});
-  return (
-    <div>
-      <h2 className="font-semibold">Pause machen</h2>
-      {state.ok ? (
-        <p className="mt-2 text-sm text-emerald-700">{state.message}</p>
-      ) : (
-        <>
-          <p className="mt-1 text-sm text-muted">Du bekommst dann keine Pakete und keine E-Mails mehr. Dein Konto bleibt.</p>
-          {state.error && <p className="mt-2 text-sm text-red-600">{state.error}</p>}
-          <form action={action} className="mt-3">
-            <SubmitButton variant="secondary" size="sm" confirm="Willst du dich wirklich abmelden? Ein noch nicht verschicktes Paket geht dann an jemand anderen.">
-              Abmelden
-            </SubmitButton>
-          </form>
-        </>
-      )}
-    </div>
   );
 }
 

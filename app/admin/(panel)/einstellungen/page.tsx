@@ -16,7 +16,6 @@ export default async function SettingsPage() {
         values={{
           maxClaimsPerWindow: String(settings.maxClaimsPerWindow),
           claimWindowDays: String(settings.claimWindowDays),
-          maxOpenTests: String(settings.maxOpenTests),
         }}
       />
     </div>

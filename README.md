@@ -1,11 +1,12 @@
 # TesterHero
 
-Plattform für eine Agentur, die neue Produkte von echten Menschen testen lassen will. Das Prinzip ist eine **Überraschungsbox**:
+Plattform für eine Agentur, die Überraschungspakete mit neuen Produkten verschickt (Mystery-Pakete, für Tester komplett kostenlos):
 
-1. Tester melden sich kostenlos an und hinterlegen ihre Lieferadresse.
-2. Die Agentur legt ein Produkt an und stellt es auf „Aktiv“. Das System lost die Plätze sofort per Zufall unter allen berechtigten Testern aus.
-3. Die Agentur verschickt die Pakete. Was drin ist, sieht der Tester erst, wenn er das Paket im Konto als „ausgepackt“ markiert.
-4. Der Tester schreibt eine Bewertung. Die bleibt intern, es gibt keine Veröffentlichung auf Amazon. Das Produkt darf er behalten.
+1. Tester melden sich kostenlos an, bestätigen ihre E-Mail-Adresse und hinterlegen ihre Lieferadresse.
+2. Die Agentur legt ein Produkt an und stellt es auf „Aktiv“. Das System lost die Pakete sofort per Zufall unter allen berechtigten Testern aus.
+3. Die Agentur verschickt die Pakete. Tester erfahren nie vorab, was drin ist, auch nicht im Konto. Das Produkt dürfen sie behalten.
+
+Tester können genau zwei Dinge tun: sich anmelden und sich wieder abmelden. Es gibt keine Bewertungen und keine Paketliste.
 
 Die gesamte Oberfläche ist auf Deutsch.
 
@@ -15,27 +16,25 @@ Die gesamte Oberfläche ist auf Deutsch.
 - Niemand bekommt dasselbe Produkt zweimal, auch nicht nach einer Stornierung.
 - Pro Haushalt (gleiche Adresse, Schreibweise wie „Str.“ und „Straße“ wird erkannt) geht jedes Produkt nur an eine Person.
 - Mitmachen nur ab 18 (Bestätigung bei der Anmeldung). Erotikprodukte (Häkchen im Admin) gehen nur an Tester, die das bei der Anmeldung oder im Konto ausdrücklich erlaubt haben.
-- Höchstens X Pakete in Y Tagen und höchstens Z offene (noch nicht bewertete) Pakete pro Person. Die Werte stellt die Agentur unter **Einstellungen** ein (Standard: 3 in 30 Tagen, 2 offen).
-- Freie Plätze werden automatisch nachverteilt: bei neuen Anmeldungen, nach Bewertungen, Abmeldungen und Stornierungen, außerdem einmal täglich per Vercel Cron. Die Agentur kann jederzeit auch „Jetzt verteilen“ klicken.
+- Höchstens X Pakete in Y Tagen pro Person. Die Werte stellt die Agentur unter **Einstellungen** ein (Standard: 3 in 30 Tagen).
+- Freie Plätze werden automatisch nachverteilt: bei neuen Anmeldungen, Abmeldungen und Stornierungen, außerdem einmal täglich per Vercel Cron. Die Agentur kann jederzeit auch „Jetzt verteilen“ klicken.
 - Die Verteilung läuft unter einer Datenbank-Sperre. Auch bei gleichzeitigen Aufrufen wird nie mehr vergeben, als Plätze da sind.
 
 ## Funktionen
 
 **Für Tester**
-- Startseite mit Ablauf, Regeln und Fragen
-- Anmeldung mit Lieferadresse und Bestätigung per E-Mail
-- „Meine Pakete“: Überraschungspaket mit Status, „Paket ist da, auspacken“, danach Bewertung
-- Paket ablehnen, solange es noch nicht verschickt ist (der Platz wird neu ausgelost)
-- Profil: Adresse und Passwort ändern, abmelden, Konto löschen
+- Startseite mit 3D-Animation, Ablauf in drei Schritten, Regeln und Fragen
+- Anmeldung mit Lieferadresse, Bestätigung „mindestens 18“ und Bestätigung per E-Mail
+- Konto: zeigt nur, ob man angemeldet ist, und die Lieferadresse. Knopf zum Abmelden oder wieder Anmelden
+- Meine Daten: Adresse und Passwort ändern, Erotikprodukte erlauben, Konto löschen
 - Abmelden über den Link in jeder E-Mail (ohne Login) und per One-Click im E-Mail-Programm (RFC 8058)
 
 **Für die Agentur (`/admin`)**
-- Übersicht: zu versenden, beim Tester, aktive Tester, Bewertungen, freie Plätze
-- Produkte anlegen (Bild-URL oder Upload über Vercel Blob), aktivieren, beenden
+- Übersicht: zu versenden, versendet, Tester, aktive Produkte, freie Plätze
+- Produkte anlegen (Name, Bild-URL oder Upload über Vercel Blob), aktivieren, beenden, als Erotikprodukt markieren
 - Pro Produkt: wer es bekommen hat, als versendet markieren, stornieren (einzeln oder mehrere)
-- Versand-Seite mit allen Adressen, „Adresse kopieren“, „Versendet“ und CSV-Versandliste
-- Tester suchen, sperren, löschen, interne Notizen
-- Bewertungen je Produkt mit Durchschnitt und CSV-Export
+- Versand-Seite mit allen Adressen, „Adressen kopieren“ (für Excel/Google Sheets), „Versendet“ und CSV-Versandliste
+- Tester als Tabelle mit Name und Adresse in eigenen Spalten, „Name + Adresse kopieren“ (Tab-getrennt und als HTML-Tabelle, PLZ bleibt Text), CSV-Export, sperren, löschen, interne Notizen
 - Einstellungen für die Limits
 
 **Automatische E-Mails** (über Resend): Bestätigungslink, ausgelost (ohne Produktnamen), versendet, storniert, Passwort zurücksetzen.
@@ -54,21 +53,24 @@ Die gesamte Oberfläche ist auf Deutsch.
 
 ## Lokal starten
 
-Voraussetzungen: Node.js ≥ 20.9 und eine Postgres-Datenbank.
+Voraussetzungen: Node.js ≥ 20.9 und Docker (für die lokale Datenbank). Wer schon ein eigenes Postgres hat, lässt den Docker-Schritt weg und trägt die Verbindung in `.env.local` ein.
 
 ```bash
 npm install
-cp .env.example .env.local   # Werte eintragen
-npm run db:migrate           # Tabellen anlegen
-npm run db:seed              # optional: Demo-Daten
+docker compose up -d   # lokale Postgres-Datenbank auf Port 5432
+npm run setup          # legt .env.local an, erstellt die Tabellen und Demo-Daten
 npm run dev
 ```
 
 - Website: http://localhost:3000
-- Agentur: http://localhost:3000/admin (Zugang aus `ADMIN_EMAIL` / `ADMIN_PASSWORD`)
-- Demo-Tester nach `db:seed`: `lena.mueller@example.com` / `tester123`
+- Agentur: http://localhost:3000/admin (Zugang steht nach `npm run setup` im Terminal und in `.env.local`)
+- Demo-Tester nach dem Setup: `lena.mueller@example.com` / `tester123`
 
 Ohne `RESEND_API_KEY` erscheinen alle E-Mails mit ihren Links im Terminal.
+
+Wichtig: Die Vorschau-Deployments bei Vercel nutzen dieselbe Datenbank wie die Live-Seite. Deshalb lokal nie mit der Vercel-Datenbank arbeiten (`vercel env pull` nicht nach `.env.local`), sonst landen Demo-Daten auf der echten Seite.
+
+Prüfen vor jedem Push: `npx tsc --noEmit` und `npm run build`.
 
 ## Auf Vercel
 
@@ -79,7 +81,7 @@ Ohne `RESEND_API_KEY` erscheinen alle E-Mails mit ihren Links im Terminal.
    - `CRON_SECRET`: zufälliger Wert, schützt den täglichen Verteil-Job
    - `ADMIN_EMAIL`, `ADMIN_PASSWORD`: Zugang für die Agentur
    - `RESEND_API_KEY`, `EMAIL_FROM`: nachdem die Absender-Domain bei Resend bestätigt ist
-   - `APP_URL`: z. B. `https://testerhero.app`
+   - `APP_URL`: `https://www.testerhero.app` (Adresse für Links in E-Mails)
    - optional **Storage → Blob** für Bild-Uploads
 4. Neu deployen. Die Datenbank-Tabellen werden beim Build automatisch angelegt (`vercel-build`).
 5. Eigene Domain unter **Settings → Domains** verbinden.
@@ -88,9 +90,9 @@ Ohne `RESEND_API_KEY` erscheinen alle E-Mails mit ihren Links im Terminal.
 
 - `testers`: Profil, Lieferadresse, Adress-Schlüssel (für die Haushalts-Regel), Status (`active`, `unsubscribed`, `blocked`), Altersbestätigung und Erotik-Zustimmung
 - `products`: Produkt mit Anzahl Paketen, „Verteilen bis“, Status (`draft`, `active`, `closed`)
-- `applications`: ein Paket pro Tester und Produkt: `accepted` (ausgelost) → `shipped` → `received` (ausgepackt) → `reviewed`, dazu `rejected` (storniert) und `withdrawn` (abgelehnt oder abgemeldet)
-- `reviews`: Bewertung je Paket
+- `applications`: ein Paket pro Tester und Produkt: `accepted` (ausgelost) → `shipped` (versendet), dazu `rejected` (storniert) und `withdrawn` (Tester abgemeldet oder gesperrt)
 - `settings`: Limits für die Auslosung
+- Altlasten ohne Funktion: Tabelle `reviews`, die Status `pending`, `received`, `reviewed` und die Spalte `settings.max_open_tests`. Sie bleiben in der Datenbank, damit keine Daten verloren gehen.
 
 Schema ändern: `lib/db/schema.ts` anpassen, `npm run db:generate` ausführen und die neue Migration committen.
 

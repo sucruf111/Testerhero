@@ -318,28 +318,6 @@ export function createStory(opts: Options): StoryEngine {
     top: toRing(0, 2.1, 0.25),
   };
 
-  /* ───────────── Sterne (Bewerten) ───────────── */
-  const starGeo = new ExtrudeGeometry(starShape(0.5, 0.22), {
-    depth: 0.14,
-    bevelEnabled: true,
-    bevelThickness: 0.05,
-    bevelSize: 0.04,
-    bevelSegments: 2,
-  });
-  starGeo.center();
-  const starOn = mat("#f5bf4f", { rough: 0.42, metal: 0.05, emissive: "#f0a020", glow: 0.06 });
-  const starOff = mat("#d4cbef", { rough: 0.45 });
-  const stars = Array.from({ length: 5 }, (_, i) => {
-    const m = new Mesh(starGeo, starOff);
-    m.visible = false;
-    scene.add(m);
-    return {
-      mesh: m,
-      from: new Vector3((Math.random() - 0.5) * 8, 5 + Math.random() * 2, (Math.random() - 0.5) * 2),
-      index: i,
-    };
-  });
-
   /* ───────────── Zustand ───────────── */
   const timer = new Timer();
   let target = 0;
@@ -425,13 +403,10 @@ export function createStory(opts: Options): StoryEngine {
     const travel = seg(p, 0.48, 0.58);
     const roadIn = seg(p, 0.46, 0.5) * (1 - seg(p, 0.57, 0.61));
 
-    /* Phase 3: Auspacken (0.58 – 0.82) */
+    /* Phase 3: Auspacken (ab 0.58). Die Scroll-Strecke endet bei TIMELINE_END in story.tsx. */
     const lidOff = easeOut(seg(p, 0.6, 0.68));
     const beamIn = seg(p, 0.6, 0.66) * (1 - seg(p, 0.92, 0.99));
     const rise = easeOut(seg(p, 0.63, 0.73));
-
-    /* Phase 4: Bewerten (0.82 – 1) */
-    const rate = seg(p, 0.82, 1);
 
     // ── Box ──
     const idleYaw = t * 0.25;
@@ -535,31 +510,13 @@ export function createStory(opts: Options): StoryEngine {
       it.obj.rotation.x = 0.04 + Math.sin(t * 0.8 + i) * 0.03;
     });
 
-    // ── Sterne ──
-    const halfTan = Math.tan(MathUtils.degToRad(camera.fov / 2));
-    const camDist = camera.position.distanceTo(lookAt);
-    const halfWidth = halfTan * camDist * aspect;
-    const arc = Math.min(1.5, halfWidth * 0.62);
-    stars.forEach((st) => {
-      const local = seg(rate, st.index * 0.1, 0.45 + st.index * 0.1);
-      const fill = seg(rate, 0.5 + st.index * 0.07, 0.58 + st.index * 0.07);
-      st.mesh.visible = local > 0;
-      const xNorm = (st.index - 2) / 2;
-      const targetPos = new Vector3(xNorm * arc, 3.4 - Math.abs(xNorm) * 0.25, 0.4);
-      st.mesh.position.copy(st.from).lerp(targetPos, easeOut(local));
-      st.mesh.rotation.set(0, (1 - easeOut(local)) * 6 + Math.sin(t * 2 + st.index) * 0.15, 0);
-      const pop = fill > 0 ? 1 + Math.sin(fill * Math.PI) * 0.35 : 1;
-      st.mesh.scale.setScalar(0.42 * easeBack(local) * pop);
-      st.mesh.material = fill > 0.01 ? starOn : starOff;
-    });
-
     // ── Kamera ──
     const dist = cameraDistance();
-    // im Hochformat ist die letzte Textkarte höher: Szene dann etwas kleiner und weiter oben zeigen
-    const rateFit = portrait ? easeInOut(seg(p, 0.8, 0.9)) : 0;
-    const focusY = MathUtils.lerp(MathUtils.lerp(portrait ? -0.3 : 0.25, 1.15, easeInOut(seg(p, 0.58, 0.85))), 0.45, rateFit);
-    // beim Auspacken ist das Rad weg: im Hochformat näher ran, damit das Produkt groß zu sehen ist
-    const zoom = MathUtils.lerp(dist, dist * (portrait ? MathUtils.lerp(0.74, 0.96, rateFit) : 1.1), easeInOut(seg(p, 0.56, 0.7)));
+    // Beim Auspacken ist das Rad weg: näher ran, damit das Produkt groß zu sehen ist.
+    // Im Hochformat liegt unten die Textkarte mit dem Anmelde-Button, deshalb schaut die Kamera dort tiefer.
+    const reveal = easeInOut(seg(p, 0.56, 0.7));
+    const focusY = MathUtils.lerp(portrait ? -0.3 : 0.25, portrait ? 0.36 : 1.1, reveal);
+    const zoom = MathUtils.lerp(dist, dist * (portrait ? 0.85 : 1.0), reveal);
     camera.position.set(px * 0.4, focusY + 0.5 + roadIn * dist * 0.12 + py * 0.25, zoom);
     lookAt.set(0, focusY, 0);
     camera.lookAt(lookAt);

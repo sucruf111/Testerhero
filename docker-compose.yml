@@ -1,0 +1,22 @@
+# Lokale Datenbank für die Entwicklung:  docker compose up -d
+# Zugangsdaten passen zur Vorgabe in .env.example.
+services:
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: testerhero
+      POSTGRES_PASSWORD: testerhero
+      POSTGRES_DB: testerhero
+    ports:
+      - "5432:5432"
+    volumes:
+      - testerhero-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U testerhero -d testerhero"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  testerhero-db:

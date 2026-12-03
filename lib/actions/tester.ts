@@ -1,6 +1,6 @@
 "use server";
 
-import { and, eq } from "drizzle-orm";
+import { eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { after } from "next/server";
 import { redirect } from "next/navigation";
@@ -12,91 +12,7 @@ import { verifyUnsubscribeToken } from "@/lib/auth/tokens";
 import { addressKey } from "@/lib/address";
 import { distribute } from "@/lib/claims";
 import { unsubscribeTester } from "@/lib/unsubscribe";
-import {
-  addressSchema,
-  emailSchema,
-  fieldErrorsOf,
-  formValues,
-  passwordSchema,
-  reviewSchema,
-  type FormState,
-} from "@/lib/validation";
-
-/* ───────────── Pakete ───────────── */
-
-async function ownApplication(applicationId: string, testerId: string) {
-  return db.query.applications.findFirst({
-    where: and(eq(schema.applications.id, applicationId), eq(schema.applications.testerId, testerId)),
-    with: { product: true },
-  });
-}
-
-/** Paket ablehnen, solange es noch nicht verschickt wurde. Der Platz wird neu ausgelost. */
-export async function withdrawApplicationAction(formData: FormData) {
-  const tester = await requireTester();
-  const app = await ownApplication(String(formData.get("applicationId")), tester.id);
-  if (app && (app.status === "pending" || app.status === "accepted")) {
-    await db
-      .update(schema.applications)
-      .set({ status: "withdrawn" })
-      .where(eq(schema.applications.id, app.id));
-    after(() => distribute());
-  }
-  revalidatePath("/konto");
-}
-
-export async function confirmReceivedAction(formData: FormData) {
-  const tester = await requireTester();
-  const app = await ownApplication(String(formData.get("applicationId")), tester.id);
-  if (app && app.status === "shipped") {
-    await db
-      .update(schema.applications)
-      .set({ status: "received", receivedAt: new Date() })
-      .where(eq(schema.applications.id, app.id));
-  }
-  revalidatePath("/konto");
-}
-
-/* ───────────── Bewertung ───────────── */
-
-export async function submitReviewAction(_prev: FormState, formData: FormData): Promise<FormState> {
-  const tester = await requireTester();
-  const values = formValues(formData);
-  const parsed = reviewSchema.safeParse(values);
-  if (!parsed.success) {
-    return { error: "Bitte schau dir die markierten Felder noch mal an.", fieldErrors: fieldErrorsOf(parsed.error), values };
-  }
-  const app = await ownApplication(parsed.data.applicationId, tester.id);
-  if (!app || app.status !== "received") {
-    return { error: "Für diesen Test kannst du noch keine Bewertung abgeben.", values };
-  }
-
-  await db.transaction(async (tx) => {
-    await tx
-      .insert(schema.reviews)
-      .values({
-        applicationId: app.id,
-        productId: app.productId,
-        testerId: tester.id,
-        rating: parsed.data.rating,
-        title: parsed.data.title,
-        body: parsed.data.body,
-        pros: parsed.data.pros,
-        cons: parsed.data.cons,
-        wouldRecommend: parsed.data.wouldRecommend === "yes",
-      })
-      .onConflictDoNothing();
-    await tx
-      .update(schema.applications)
-      .set({ status: "reviewed", receivedAt: app.receivedAt ?? new Date() })
-      .where(eq(schema.applications.id, app.id));
-  });
-
-  // Ein Test weniger offen: vielleicht ist jetzt wieder Platz für ein neues Paket
-  after(() => distribute());
-  revalidatePath("/konto");
-  redirect("/konto?bewertet=1");
-}
+import { addressSchema, emailSchema, fieldErrorsOf, formValues, passwordSchema, type FormState } from "@/lib/validation";
 
 /* ───────────── Profil ───────────── */
 
@@ -184,6 +100,15 @@ export async function unsubscribeAction(_prev: FormState, formData: FormData): P
   await unsubscribeTester(testerId);
   after(() => distribute());
   return { ok: true, message: "Erledigt. Du bist abgemeldet und bekommst keine Pakete und keine E-Mails mehr von uns." };
+}
+
+/** Abmelden direkt im Konto */
+export async function unsubscribeSelfAction() {
+  const tester = await requireTester();
+  await unsubscribeTester(tester.id);
+  after(() => distribute());
+  revalidatePath("/konto", "layout");
+  redirect("/konto?abgemeldet=1");
 }
 
 export async function reactivateAction() {

@@ -44,7 +44,7 @@ export function MobileNav({ links, loggedIn, logout }: Props) {
             {loggedIn ? (
               <>
                 <Link href="/konto" className={buttonClass("primary")} onClick={() => setOpen(false)}>
-                  Meine Pakete
+                  Mein Konto
                 </Link>
                 <form action={logout}>
                   <button type="submit" className={buttonClass("secondary", "md", "w-full")}>

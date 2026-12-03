@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { Card } from "@/components/ui/misc";
 import { requireTester } from "@/lib/auth/session";
-import { AdultPreferenceForm, DeleteAccountForm, PasswordForm, ProfileForm, UnsubscribeBox } from "./forms";
+import { AdultPreferenceForm, DeleteAccountForm, PasswordForm, ProfileForm } from "./forms";
 
-export const metadata: Metadata = { title: "Profil" };
+export const metadata: Metadata = { title: "Meine Daten" };
 
 export default async function ProfilePage() {
   const tester = await requireTester("/konto/profil");
@@ -42,11 +42,6 @@ export default async function ProfilePage() {
       </div>
 
       <aside className="space-y-5">
-        {tester.status === "active" && (
-          <Card className="p-5 sm:p-5">
-            <UnsubscribeBox />
-          </Card>
-        )}
         <Card className="p-5 sm:p-5">
           <DeleteAccountForm />
         </Card>

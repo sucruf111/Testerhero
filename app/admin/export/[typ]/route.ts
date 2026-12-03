@@ -1,4 +1,4 @@
-import { and, asc, desc, eq } from "drizzle-orm";
+import { and, asc, eq } from "drizzle-orm";
 import type { NextRequest } from "next/server";
 import { getTestersForExport, type TesterFilter } from "@/lib/admin-queries";
 import { getAdmin } from "@/lib/auth/session";
@@ -46,7 +46,7 @@ export async function GET(request: NextRequest, ctx: RouteContext<"/admin/export
   }
 
   if (typ === "tester") {
-    const status = ["active", "unverified", "unsubscribed", "blocked"].find((s) => s === sp.get("status")) as TesterFilter["status"];
+    const status = ["ready", "active", "unverified", "unsubscribed", "blocked"].find((s) => s === sp.get("status")) as TesterFilter["status"];
     const testers = await getTestersForExport({ q: sp.get("q") ?? undefined, status });
     const csv = toCsv(
       ["Vorname", "Nachname", "E-Mail", "Straße und Hausnummer", "Adresszusatz", "PLZ", "Ort", "Land", "Telefon", "Geburtsjahr", "Status", "E-Mail bestätigt", "Angemeldet am"],
@@ -67,34 +67,6 @@ export async function GET(request: NextRequest, ctx: RouteContext<"/admin/export
       ]),
     );
     return csvResponse(`tester-${date}.csv`, csv);
-  }
-
-  if (typ === "bewertungen") {
-    const reviews = await db.query.reviews.findMany({
-      where: productFilter ? eq(schema.reviews.productId, productFilter) : undefined,
-      with: {
-        product: { columns: { title: true } },
-        tester: { columns: { firstName: true, lastName: true, city: true, birthYear: true } },
-      },
-      orderBy: desc(schema.reviews.createdAt),
-    });
-    const csv = toCsv(
-      ["Produkt", "Sterne", "Würde empfehlen", "Überschrift", "Bewertung", "Positiv", "Negativ", "Tester", "Ort", "Geburtsjahr", "Datum"],
-      reviews.map((r) => [
-        r.product.title,
-        r.rating,
-        r.wouldRecommend ? "ja" : "nein",
-        r.title,
-        r.body,
-        r.pros,
-        r.cons,
-        `${r.tester.firstName} ${r.tester.lastName}`,
-        r.tester.city,
-        r.tester.birthYear,
-        formatDate(r.createdAt),
-      ]),
-    );
-    return csvResponse(`bewertungen-${date}.csv`, csv);
   }
 
   return new Response("Unbekannter Export", { status: 404 });

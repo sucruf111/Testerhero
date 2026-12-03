@@ -7,7 +7,7 @@ import { RegisterForm } from "./register-form";
 
 export const metadata: Metadata = {
   title: "100 % kostenlos mitmachen",
-  description: "Melde dich kostenlos bei TesterHero an, hinterlege deine Adresse und bekomm Überraschungspakete zum Testen und Behalten.",
+  description: "Melde dich kostenlos bei TesterHero an und hinterlege deine Adresse. Mit etwas Glück bekommst du ein Überraschungspaket, das du behalten darfst.",
 };
 
 export default async function RegisterPage() {

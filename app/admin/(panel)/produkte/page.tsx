@@ -5,7 +5,7 @@ import { PageHeader, Tabs, td, th } from "@/components/admin/ui";
 import { ProductImage } from "@/components/product-image";
 import { LinkButton } from "@/components/ui/button";
 import { Alert } from "@/components/ui/form";
-import { Badge, EmptyState, Stars } from "@/components/ui/misc";
+import { Badge, EmptyState } from "@/components/ui/misc";
 import { getAdminProducts } from "@/lib/admin-queries";
 import { requireAdmin } from "@/lib/auth/session";
 import { PRODUCT_STATUS } from "@/lib/constants";
@@ -61,7 +61,7 @@ export default async function AdminProductsPage({ searchParams }: PageProps<"/ad
                   <th className={th}>Status</th>
                   <th className={th}>Verteilt</th>
                   <th className={th}>Zu versenden</th>
-                  <th className={th}>Bewertungen</th>
+                  <th className={th}>Versendet</th>
                   <th className={th}>Verteilen bis</th>
                 </tr>
               </thead>
@@ -92,16 +92,7 @@ export default async function AdminProductsPage({ searchParams }: PageProps<"/ad
                         <span className="text-muted"> / {p.slots}</span>
                       </td>
                       <td className={`${td} tabular-nums`}>{p.toShipCount > 0 ? <Badge tone="violet">{p.toShipCount}</Badge> : <span className="text-muted">–</span>}</td>
-                      <td className={td}>
-                        {p.reviewCount > 0 && p.avgRating ? (
-                          <span className="inline-flex items-center gap-1.5">
-                            <Stars value={p.avgRating} size="sm" />
-                            <span className="text-muted">({p.reviewCount})</span>
-                          </span>
-                        ) : (
-                          <span className="text-muted">–</span>
-                        )}
-                      </td>
+                      <td className={`${td} tabular-nums`}>{p.shippedCount > 0 ? p.shippedCount : <span className="text-muted">–</span>}</td>
                       <td className={`${td} text-muted`}>{formatDate(p.applicationDeadline)}</td>
                     </tr>
                   );

@@ -2,7 +2,7 @@
 
 import { useActionState } from "react";
 import { saveSettingsAction } from "@/lib/actions/admin";
-import { Field, FormMessage, Input } from "@/components/ui/form";
+import { FormMessage, Input } from "@/components/ui/form";
 import { SubmitButton } from "@/components/ui/submit-button";
 import type { FormState } from "@/lib/validation";
 
@@ -28,15 +28,6 @@ export function SettingsForm({ values }: { values: Record<string, string> }) {
           <p className="mt-1 text-[13px] text-red-600">{(e.maxClaimsPerWindow ?? e.claimWindowDays)?.[0]}</p>
         )}
       </fieldset>
-
-      <Field
-        label="Wie viele Pakete dürfen gleichzeitig offen sein?"
-        name="maxOpenTests"
-        hint="Offen heißt: ausgelost, aber noch nicht bewertet. Wer das Limit erreicht hat, wird erst nach einer Bewertung wieder ausgelost."
-        error={e.maxOpenTests}
-      >
-        <Input name="maxOpenTests" type="number" min={1} max={50} defaultValue={v.maxOpenTests} error={e.maxOpenTests} className="w-20" />
-      </Field>
 
       <p className="rounded-lg bg-cream p-3 text-[13px] text-muted">
         Immer gilt: Niemand bekommt dasselbe Produkt zweimal, und pro Adresse geht jedes Produkt nur an eine Person.
